@@ -18,3 +18,7 @@ Automated Chromium and WebKit runs cover phone-width viewports. The desktop and 
 ## Contrast spot checks
 
 After automated review left color contrast open, we checked the declared sRGB color pairs. In the light theme, main text on the page measured 13.05 to 1 and secondary text on cards 5.97 to 1. In the dark theme these measured 15.26 and 9.09 to 1. The white primary button text measured 8.27 and 6.82 to 1 respectively. The previous light focus outline measured 2.97 to 1 against cards. The release uses the theme accent instead, measuring 8.20 to 1 on light cards and 9.13 to 1 on dark cards. Input outlines and placeholders use the secondary color. These spot checks cannot establish the contrast of every state, operating-system control or custom theme.
+
+## Research review
+
+The version 2.1.0 browser checks exercised the Research controls at 390 pixels in Chromium and WebKit, link previews, follow-up, result download, draft return and layout bounds. Labels identify evidence type without relying on color. Test keyboard navigation, large text, focus after result updates, VoiceOver and TalkBack with the intended users before making a conformance claim. The earlier automated sample did not cover every new view.

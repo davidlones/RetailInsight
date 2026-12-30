@@ -94,7 +94,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.reply(
                 200, (STATIC / name).read_bytes(), "text/javascript" if path else "text/html"
             )
-        if path in ("app.js", "journal.js", "theme.css", "manifest.webmanifest", "mark.svg"):
+        if path in (
+            "app.js",
+            "search.js",
+            "journal.js",
+            "theme.css",
+            "manifest.webmanifest",
+            "mark.svg",
+        ):
             cookies = SimpleCookie(self.headers.get("Cookie", ""))
             with s.database() as db:
                 for k, v in cookies.items():

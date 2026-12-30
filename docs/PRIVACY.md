@@ -40,3 +40,7 @@ Enterprise operations use synthetic data. Live community lookup requires the ope
 ## Reviewing and reporting issues
 
 Inspect network activity with fictional questions only. During journal entry, no record contents should leave the browser. Check that revoked sessions fail on their next protected request. Check that public and unauthenticated requests cannot retrieve the shell. Report suspected security or privacy issues privately to the maintainer. Exclude live links, recordings, personal details and tokens from public issue reports.
+
+## Research boundary in 2.1.0
+
+[Research](RESEARCH.md) offers local retrieval, interactive browser links and optional public providers. Search terms, history supplied as context and temporary imports are visible to the application host. The journal stays in the browser. For external search, review the allowlisted topic preview, selected domain and provider before confirming. The provider receives those public terms and network metadata. Public results may be cached in process for five minutes. The separate direct Reddit integration still requires operator authorization. Never put personal information in an approved search or share private exports. Downloaded JSON and Markdown are plaintext. Local model execution occurs on the application host.

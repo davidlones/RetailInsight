@@ -680,3 +680,46 @@ textarea::placeholder {
   color: var(--sub);
   opacity: 1;
 }
+.perspectives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.4rem;
+  margin: 0.7rem 0;
+}
+.perspectives label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--paper);
+  border-radius: 0.8rem;
+  min-height: 48px;
+  padding: 0 0.7rem;
+  margin: 0;
+}
+.perspectives input {
+  accent-color: var(--brand);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.finding {
+  border-top: 1px solid var(--edge);
+  padding: 0.7rem 0;
+  overflow-wrap: anywhere;
+}
+.finding h4 {
+  margin: 0.3rem 0 0.55rem;
+}
+.finding p {
+  font-size: 0.94rem;
+}
+#findings .compare {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+#findings .box {
+  min-width: 0;
+}
+#outside,
+#followState,
+#searchProgress {
+  margin-top: 0.8rem;
+}

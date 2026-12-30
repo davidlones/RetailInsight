@@ -1,8 +1,9 @@
 {
+  "status": "IMPLEMENTED",
   "openapi": "3.1.0",
   "info": {
     "title": "Retail Insight",
-    "version": "2.0.1"
+    "version": "2.1.0"
   },
   "paths": {
     "/call/session_info": {
@@ -1637,6 +1638,70 @@
         }
       }
     },
+    "/call/semantic_search": {
+      "post": {
+        "operationId": "semantic_search",
+        "description": "Search the public reference index. Explicit consent and public terms are required for external providers.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Research"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_status": {
+      "post": {
+        "operationId": "search_status",
+        "description": "Read-only status of this installation's public search index.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
     "/call/access_links": {
       "post": {
         "operationId": "access_links",
@@ -2798,6 +2863,165 @@
           }
         },
         "title": "Workspace",
+        "type": "object"
+      },
+      "Research": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "prior": {
+            "default": "",
+            "maxLength": 180,
+            "title": "Prior",
+            "type": "string"
+          },
+          "mode": {
+            "default": "hybrid",
+            "enum": [
+              "hybrid",
+              "keyword",
+              "semantic"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "access": {
+            "default": "local",
+            "enum": [
+              "local",
+              "interactive",
+              "external"
+            ],
+            "title": "Access",
+            "type": "string"
+          },
+          "perspectives": {
+            "items": {
+              "enum": [
+                "law",
+                "employer",
+                "workers",
+                "other"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Perspectives",
+            "type": "array"
+          },
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 6,
+            "title": "Domains",
+            "type": "array"
+          },
+          "jurisdiction": {
+            "default": "",
+            "enum": [
+              "",
+              "US",
+              "TX"
+            ],
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Since"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Until"
+          },
+          "public_terms": {
+            "default": "",
+            "maxLength": 150,
+            "title": "Public Terms",
+            "type": "string"
+          },
+          "consent": {
+            "default": false,
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "provider": {
+            "default": "wikipedia",
+            "enum": [
+              "wikipedia",
+              "commons",
+              "hn",
+              "hn-links",
+              "register",
+              "fda"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "public_site": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Public Site",
+            "type": "string"
+          },
+          "import_title": {
+            "default": "",
+            "maxLength": 160,
+            "title": "Import Title",
+            "type": "string"
+          },
+          "import_url": {
+            "default": "",
+            "maxLength": 900,
+            "title": "Import Url",
+            "type": "string"
+          },
+          "import_text": {
+            "default": "",
+            "maxLength": 6000,
+            "title": "Import Text",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "maxLength": 40,
+            "title": "Kind",
+            "type": "string"
+          },
+          "feed": {
+            "default": false,
+            "title": "Feed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Research",
         "type": "object"
       },
       "Link": {

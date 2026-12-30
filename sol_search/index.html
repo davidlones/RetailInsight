@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Semantic Search</title>
+  <style>
+    :root {
+      font: 105%/1.5 system-ui;
+      color-scheme: light dark;
+    }
+    body {
+      max-width: 44rem;
+      margin: 6vh auto;
+      padding: 1rem;
+      overflow-wrap: anywhere;
+    }
+    input,
+    select,
+    button {
+      font: inherit;
+      border: 1px solid #698880;
+      border-radius: 0.7rem;
+      padding: 0.7rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.3rem 0 0.7rem;
+    }
+    button {
+      background: #126157;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    article {
+      border-top: 1px solid #82978e;
+    }
+    small {
+      font-weight: 500;
+    }
+    h1 {
+      letter-spacing: -0.04em;
+    }
+    p {
+      white-space: pre-line;
+    }
+  </style>
+  <main>
+    <small>LOCAL LIBRARY</small>
+    <h1>Semantic Search</h1>
+    <label>Local access key<input id="key" type="password" autocomplete="off" /></label>
+    <form>
+      <label
+        >Search your index<input
+          type="search"
+          id="query"
+          required
+          placeholder="Topic, exact phrase or site:example.org"
+      /></label>
+      <label
+        >Ranking<select id="mode">
+          <option>hybrid</option>
+          <option>keyword</option>
+          <option>semantic</option>
+        </select></label
+      >
+      <button>Search locally</button>
+    </form>
+    <button id="status">Index and feed status</button>
+    <section aria-live="polite"></section>
+  </main>
+  <script src="/ui.js"></script>
+</html>

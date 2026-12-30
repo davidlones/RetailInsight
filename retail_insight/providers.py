@@ -235,40 +235,22 @@ def reddit(q):
                     )
                 )
     else:
-        rows = [
-            dict(title=t, discussion=b, date=d, permalink="#sample-" + str(j))
-            for j, (t, b, d) in enumerate(
-                [
-                    (
-                        "Attendance point after PPTO",
-                        "I compared my confirmation with the scheduled minutes and asked for a review.",
-                        "2026-04-01",
-                    ),
-                    (
-                        "Safety report and schedule change",
-                        "I saved the before and after schedules and listed who was there.",
-                        "2026-04-15",
-                    ),
-                    (
-                        "Taking leave to care for a parent",
-                        "I wrote down who explained the absence line and who handled leave.",
-                        "2026-03-18",
-                    ),
-                    (
-                        "Discussing wages with coworkers",
-                        "I asked for the exact written rule.",
-                        "2026-06-02",
-                    ),
-                ]
+        from sol_search.core import Engine
+        from .discovery import discussions
+
+        with Engine() as e:
+            e.index(discussions())
+            result = e.search(
+                q.query, domains=["reddit.com/r/" + q.subreddit], since=q.start, until=q.end
             )
-            if any(w in (t + " " + b).lower() for w in q.query.lower().split())
+        rows = [
+            dict(title=r["title"], discussion=r["text"], date=r["published"], permalink=r["url"])
+            for r in result["items"]
         ]
         if q.sort == "new":
             rows.sort(key=lambda x: x["date"], reverse=True)
-        if q.sort == "top":
-            rows.reverse()
     return dict(
-        status="Live • anecdotal" if q.live else "SIMULATED • fictional discussions",
+        status="Live • anecdotal" if q.live else "Cached index • snippet only • anecdotal",
         subreddit=q.subreddit,
         items=[
             x

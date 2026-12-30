@@ -399,8 +399,17 @@ function renderThread() {
       : '') +
     (a.hits.map(cite).join('') ||
       small('No reviewed match. Check your scope or ask a more specific question.')) +
+    btn('searchTopic', 'Explore this topic across sources', 'main') +
     inspect(a) +
     '</div>';
+  on('searchTopic', () =>
+    go(7, {
+      topic: thread.turns
+        .map((t) => t.text)
+        .join(' ')
+        .slice(0, 400),
+    }),
+  );
   if (!maxed) bindComposer();
   $('draft').oninput = (e) => {
     thread.edited = e.target.value === a.draft ? undefined : e.target.value;
@@ -846,15 +855,18 @@ async function research(arg) {
       'Experiment privately, compare references and propose corrections.',
     ) +
     '<div class="row">' +
-    btn('ctx', 'Context Manager', 'main') +
+    btn('explore', 'Search evidence', 'main') +
+    btn('ctx', 'Context Manager') +
     btn('collection', 'My collection') +
     btn('side', 'Compare sources') +
     (level >= 2 ? btn('review', 'Review queue') : '') +
     '</div><div id="lab"></div>';
+  on('explore', () => searchWorkspace());
   on('ctx', () => editor());
   on('collection', collection);
   on('side', discussion);
   on('review', queue);
+  if (t === turn && arg?.topic) return searchWorkspace(arg.topic);
   if (t === turn) await editor(arg || blank());
 }
 async function editor(initial = blank()) {
@@ -1131,9 +1143,9 @@ function discussion() {
         small(
           'A separate search. Only the search terms below go to Reddit if live access is explicitly selected and configured.',
         ) +
-        field('terms', 'Non-personal search terms', 'wages') +
+        field('terms', 'Non-personal search terms', 'intermittent leave') +
         '<div class="fields">' +
-        field('subreddit', 'Subreddit', 'retail') +
+        field('subreddit', 'Subreddit', 'walmart') +
         select('sort', 'Sort', ['relevance', 'new', 'top']) +
         field('from', 'From', '', 'date') +
         field('until', 'Through', '', 'date') +

@@ -1,5 +1,16 @@
 # Release verification
 
+## Version 2.1.0 on 2026-12-30
+
+- The standalone release passed 26 unit and service tests, the owner/viewer process test and 24 browser checkpoints. Chromium and WebKit exercised mobile invitations, same-tab recovery, Research and preservation of edited drafts. The full workflow also covered journal encryption, import failure, historical lookup, proposal rollback and synthetic providers.
+- The previous active invitation and an existing session survived the upgrade. Separate authenticated mobile browser checks exercised session reopening, tab switching, reload, topic search and return. No physical device was attached for this release check.
+- Guided Ask retrieved the designated reference in 66 of 66 top-five results, 58 at rank one. Run [the documented commands](INSTALL.md) with live adapters disabled.
+- Generic Research using the same labels on the 74-record local snapshot retrieved 50 of 66 in the first five and 35 at rank one. MRR@5 was 0.6230, nDCG@5 was 0.6569, median query time was 11.89 ms and p95 was 16.66 ms. With a local Nomic model and 40 extra CPSC feed records, the result was 56 of 66, 35 at rank one, 0.6621 MRR@5, 0.7093 nDCG@5, 125.66 ms median and 182.06 ms p95. The two runs used different corpora. The difference cannot be attributed to embeddings alone.
+- Examples of misses include selecting F18 when F08 was expected and F05 when W04 was expected. Coverage, attorney review and eligibility remain independent of these metrics. The [engine evaluation](https://github.com/davidlones/SOL-SemanticSearch/blob/v1.0.0/docs/EVALUATION.md) uses a separate 30-question fixture.
+- Of 44 enabled source destinations in a bounded HTTP recheck, 32 returned 200 and four returned 403. Eight were deferred after same-host access denials. HTTP status alone does not validate a source's current substance. [Research provenance](RESEARCH.md) covers time-limited snippets and optional feeds.
+
+## Version 2.0.1 historical baseline
+
 The maintainer exercised version 2.0.1 on Ubuntu 22.04, CPython 3.10.12 and SQLite with FTS5. The [installation guide](INSTALL.md) gives the commands. Use a new state directory so your own changes cannot skew ranking. Browser checks use fictional records and never complete a phone call, leave filing, employer transaction or community post.
 
 | Check | Result | Scope |

@@ -1,6 +1,6 @@
 # Retail Insight
 
-**A retail worker’s assistant** · [Release 2.0.1](https://github.com/davidlones/RetailInsight/releases/tag/v2.0.1)
+**A retail worker’s assistant** · [Release 2.1.0](https://github.com/davidlones/RetailInsight/releases/tag/v2.1.0)
 
 Retail Insight helps an associate describe a problem, find the relevant references and prepare an editable request. It can also find a produce code, search a simulated store, compare policy versions and keep an encrypted journal on the device.
 
@@ -11,7 +11,7 @@ Retail Insight helps an associate describe a problem, find the relevant referenc
 The reference environment is Linux with CPython 3.10, SQLite 3.35 or newer with FTS5, and a current browser. No account, model download or API key is needed. From a terminal on the computer where you want to use the app, run
 
 ```bash
-git clone --branch v2.0.1 https://github.com/davidlones/RetailInsight.git
+git clone --branch v2.1.0 https://github.com/davidlones/RetailInsight.git
 cd RetailInsight
 python3.10 -m venv .venv
 . .venv/bin/activate
@@ -29,10 +29,11 @@ Stop the process with Ctrl+C. Restarting keeps your local database. Use the [ins
 | --- | --- |
 | Workplace assistance | Descriptive routing, next steps, employer-specific links, conversational replies and editable drafts |
 | Evidence | 66 source records, 44 reviewed summaries, exact identifiers, FTS5, date and scope filters, revisions and a collapsible inspector |
-| Technical review | Python CLI, [52 operation contracts](docs/openapi.json), contribution review, isolated context preview, approval and rollback |
+| Research | [Semantic Search](docs/RESEARCH.md), side-by-side perspectives, local follow-ups, consent-based public search and result exports |
+| Technical review | Python CLI, [54 operation contracts](docs/openapi.json), contribution review, isolated context preview, approval and rollback |
 | Personal journal | Local encrypted records, auto-lock, encrypted backup and restore, explicit plaintext export |
 | Product lookup | 19 produce codes, 120 synthetic items, a small USDA sample and a historical CPSC recall snapshot |
-| Provider demonstrations | Simulated worker services and community results. Real adapters require separate agreements and configuration |
+| Provider demonstrations | Simulated worker services. Community citations link to public material. Direct API use requires authorization |
 
 The starter corpus focuses on US federal sources and selected Texas resources. Coverage is incomplete. A historical publication cannot confirm current internal policy. Check the original source, your location, deadlines and applicable rules. Empty recall results do not establish product safety. For an immediate danger, use local emergency services.
 

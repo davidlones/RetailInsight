@@ -46,7 +46,7 @@ python -m retail_insight schema
 - Text, Markdown, CSV, HTML, XML and JSON imports use the Python dependencies. Linux PDF and image extraction additionally use `sudo apt-get install bubblewrap util-linux poppler-utils tesseract-ocr tesseract-ocr-eng`. The tests exercise a synthetic PDF. If the host prohibits the extraction sandbox, keep isolation enabled and use a text excerpt.
 - Keyword and workflow search work without a model. To use local embeddings, supply an operator-managed Ollama service containing `nomic-embed-text:latest`, export `RI_EMBED_URL=http://127.0.0.1:11434` and run `python -m retail_insight index`. Reuse the environment when starting the app. You can choose an available embedding model in owner settings.
 - For optional evidence selection, set `RI_MODEL_URL` to a trusted loopback HTTP origin supporting `/v1/models` and `/v1/chat/completions`. Select an available model under **Settings → System health** and enable local selection in preferences. The server sends the assembled evidence to that model. Review its logging and retention first. No models are bundled.
-- The enterprise adapter is synthetic. Live community search is off. See [privacy boundaries](PRIVACY.md) before enabling integrations.
+- The enterprise adapter is synthetic. Direct Reddit access is off by default. See [Research](RESEARCH.md) for separate user-initiated search options. See [privacy boundaries](PRIVACY.md) before enabling integrations.
 
 ## Controlled hosting
 
@@ -89,6 +89,7 @@ export RETAIL_STATE="$(mktemp -d)"
 python -m retail_insight init
 python -m tests.benchmark
 python -m tests.holdout
+python -m tests.evaluate_search
 ```
 
 The browser suites bind local ports 8788 and 8789 and use disposable data. Reports go into ignored `evidence/`. Run with local model and live community variables unset for a baseline. The dependency locks cover the reference interpreter. The runtime lock comes from `requirements.txt` and the test lock includes the additions in `requirements-dev.in`. Keep both hash-pinned and review changes before an upgrade.

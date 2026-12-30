@@ -232,7 +232,9 @@ const vault = (() => {
           '<button class="main">Encrypt and save</button></form>',
         !rows.length,
       ) +
-      '<h2>Chronology</h2>' +
+      '<h2>Chronology</h2><div class="noprint">' +
+      btn('indexJournal', 'Find in unlocked entries') +
+      '<div id="journalFind"></div></div><div id="timeline">' +
       rows
         .map((x) =>
           box(
@@ -245,6 +247,7 @@ const vault = (() => {
           ),
         )
         .join('') +
+      '</div>' +
       detail(
         'Export and delete',
         alertBox('Printing and plaintext exports expose readable personal information.') +
@@ -254,6 +257,19 @@ const vault = (() => {
           btn('erase', 'Delete local journal', 'danger') +
           '</div>',
       );
+    on('indexJournal', () => {
+      let index = rows.map((r) => Object.values(r).join(' ').toLowerCase());
+      $('journalFind').innerHTML =
+        field('journalFilter', 'Filter in this tab', '', 'search', 'autocomplete="off"') +
+        small('The temporary index clears when you lock the journal.');
+      $('journalFilter').oninput = () => {
+        const terms = val('journalFilter').toLowerCase().split(/\s+/);
+        Array.from($('timeline').children).forEach(
+          (el, i) => (el.hidden = !terms.every((t) => index[i].includes(t))),
+        );
+      };
+      $('journalFilter').focus();
+    });
     on(
       'incidentForm',
       async () => {

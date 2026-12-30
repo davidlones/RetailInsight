@@ -1,3 +1,9 @@
+# Retail Insight 2.1.0
+
+- Added [Research](docs/RESEARCH.md) with embedded Semantic Search 1.0.0, source perspectives, dated discussion citations and contextual follow-ups.
+- Added local search, optional reviewed public terms, browser search links, provenance, downloads and feed health. Removed synthetic discussions from search.
+- Preserved the existing assistance workflow, private journal and invitation lifecycle. Added independent Research measurements and two-engine mobile checks.
+
 # Retail Insight 2.0.1
 
 This is the first standalone public review snapshot.

@@ -9,7 +9,7 @@ from typing import Literal, get_type_hints
 
 from pydantic import BaseModel, Field
 
-from . import VERSION, conversation, directory, inventory, labor, models
+from . import discovery, VERSION, conversation, directory, inventory, labor, models
 from . import providers as p
 from . import research as r
 from .knowledge import Assistance, Question, assist, search
@@ -622,3 +622,15 @@ def search_workspace(c, q: Question):
         items=[dict(x, score=rank(x)) for x in sorted(rows, key=rank, reverse=True) if rank(x)],
         status="Isolated sandbox",
     )
+
+
+@tool(output=Items)
+def semantic_search(c, q: discovery.Research):
+    """Search the public reference index. Explicit consent and public terms are required for external providers."""
+    return discovery.run(q)
+
+
+@tool()
+def search_status(c, q: Empty):
+    """Read-only status of this installation's public search index."""
+    return discovery.status()

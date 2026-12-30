@@ -1,6 +1,7 @@
 """Isolated browser journeys. Disposable accounts, no employer or personal data."""
 
 import json
+from unittest.mock import patch
 import os
 import tempfile
 import threading
@@ -19,6 +20,9 @@ from retail_insight import storage as s  # noqa: E402
 
 root = Path("evidence")
 root.mkdir(exist_ok=True)
+# Pin only the search clock so expiring citations stay reproducible.
+clock = patch("sol_search.core.now", return_value="2026-12-30T12:00:00+00:00")
+clock.start()
 s.init()
 with s.database() as db:
     providers.defaults(db)
@@ -240,6 +244,32 @@ def test(engine, webkit=False):
         click("replaceDraft")
         assert "in writing" in page.locator("#draft").input_value()
         assert case not in page.evaluate("JSON.stringify([localStorage,sessionStorage])")
+        draft_before = page.input_value("#draft")
+        click("searchTopic")
+        show("findings .finding")
+        assert "Worker reports" in page.inner_text("#findings")
+        fit()
+        fill("researchQuery", "site:reddit.com/r/walmart intermittent leave")
+        click("localSearch")
+        page.locator("#findings a[href*='1e1b90r']").first.wait_for()
+        expand("Search outside")
+        assert "dad" not in page.input_value("#previewTerms")
+        page.select_option("#sendSite", "reddit.com/r/walmart")
+        click("outsideLinks")
+        page.locator("#findings a[href*='duckduckgo.com']").first.wait_for()
+        assert "site%3Areddit.com" in page.locator(
+            "#findings a[href*='duckduckgo.com']"
+        ).first.get_attribute("href")
+        fill("nextQuery", "attendance")
+        click("followSearch")
+        show("forgetTopic")
+        with page.expect_download() as result_file:
+            click("resultsJson")
+        assert json.loads(Path(result_file.value.path()).read_text())["items"]
+        fit()
+        click("returnDraft")
+        assert page.input_value("#draft") == draft_before
+        ok(engine.name + " research, snippet, external preview, follow-up, export, preserved draft")
         tab(4)
         tab(0)
         show("draft")

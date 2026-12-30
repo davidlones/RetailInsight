@@ -4,18 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retail-insight"
-version = "2.0.1"
+version = "2.1.0"
 description = "An independent, worker-facing assistant for reference lookup and editable requests."
 requires-python = ">=3.10"
 dynamic = ["dependencies"]
 
 [tool.setuptools]
-packages = ["retail_insight"]
+packages = ["retail_insight", "sol_search"]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.package-data]
+sol_search = ["*.html", "*.js"]
 retail_insight = ["data/*.json", "schema.sql", "static/*"]
 
 [tool.ruff]

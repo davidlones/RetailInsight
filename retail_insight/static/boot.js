@@ -213,7 +213,7 @@
     }
     installManifest().catch(() => {}); // Installation is optional.
     document.body.innerHTML = markup;
-    for (const src of ['journal.js', 'app.js']) {
+    for (const src of ['journal.js', 'search.js', 'app.js']) {
       await new Promise((resolve, reject) => {
         const tag = document.createElement('script');
         tag.src = src;
