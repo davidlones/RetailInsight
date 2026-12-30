@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);
+CREATE TABLE IF NOT EXISTS revisions(id TEXT,rev INTEGER,body TEXT,digest TEXT,stamp TEXT,actor TEXT,action TEXT,PRIMARY KEY(id,rev));
+CREATE TABLE IF NOT EXISTS chunks(rowid INTEGER PRIMARY KEY,id TEXT,rev INTEGER,seq INTEGER,hash TEXT,body TEXT,UNIQUE(id,rev,seq),FOREIGN KEY(id,rev) REFERENCES revisions(id,rev));
+CREATE VIRTUAL TABLE IF NOT EXISTS terms USING fts5(words,tokenize='porter unicode61');
+CREATE TABLE IF NOT EXISTS vectors(model TEXT,hash TEXT,vec BLOB,PRIMARY KEY(model,hash));
+CREATE TABLE IF NOT EXISTS proposals(id TEXT PRIMARY KEY,actor TEXT,kind TEXT,stamp TEXT,body TEXT,fingerprint TEXT,status TEXT,comment TEXT);
+CREATE TABLE IF NOT EXISTS audit(stamp TEXT,actor TEXT,action TEXT,target TEXT,comment TEXT);
+CREATE TABLE IF NOT EXISTS links(id TEXT PRIMARY KEY,secret TEXT,role TEXT,label TEXT,expires INTEGER,revision INTEGER,enabled INTEGER);
+CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,digest TEXT,csrf TEXT,link TEXT,revision INTEGER,expires INTEGER);
+CREATE TABLE IF NOT EXISTS tickets(digest TEXT PRIMARY KEY,expires INTEGER,role TEXT);
+CREATE TABLE IF NOT EXISTS providers(id TEXT PRIMARY KEY,body TEXT);
+CREATE TABLE IF NOT EXISTS workspace(owner TEXT,id TEXT PRIMARY KEY,body TEXT,expires REAL);

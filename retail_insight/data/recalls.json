@@ -1,0 +1,186 @@
+{
+  "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2025-01-01&RecallDateEnd=2025-01-31",
+  "start": "2025-01-01",
+  "end": "2025-01-31",
+  "retrieved_at": "2026-12-30T17:32:03.970259+00:00",
+  "sha256": "509e2eeff515e09d77c7176fcd0a0db8c0a4c453cbfd547249842da2c57fa556",
+  "rows": [
+    {
+      "number": "25112",
+      "date": "2025-01-30",
+      "name": "AliExpress Recalls Multi Styler Hair Dryers Due to Electrocution or Shock Hazards; Sold on AliExpress.com",
+      "url": "https://www.cpsc.gov/Recalls/2025/AliExpress-Recalls-Multi-Styler-Hair-Dryers-Due-to-Electrocution-or-Shock-Hazards-Sold-on-AliExpress-com",
+      "upc": []
+    },
+    {
+      "number": "25114",
+      "date": "2025-01-30",
+      "name": "AMX Global Recalls Portable Folding Stadium Seats Due to Fall and Injury Hazards",
+      "url": "https://www.cpsc.gov/Recalls/2025/AMX-Global-Recalls-Portable-Folding-Stadium-Seats-Due-to-Fall-and-Injury-Hazards",
+      "upc": []
+    },
+    {
+      "number": "25110",
+      "date": "2025-01-30",
+      "name": "Cabinet Health Recalls 4 oz. Refillable Medicine Bottles Due to Failure to Retain Child-Resistance; Risk of Child Poisoning",
+      "url": "https://www.cpsc.gov/Recalls/2025/Cabinet-Health-Recalls-4-oz-Refillable-Medicine-Bottles-Due-to-Failure-to-Retain-Child-Resistance-Risk-of-Child-Poisoning",
+      "upc": []
+    },
+    {
+      "number": "25113",
+      "date": "2025-01-30",
+      "name": "Cozchique Tebbis, and Beeziac Girls Pajamas Recalled Due to Burn Hazard; Violation of Federal Flammability Regulations; Sold Exclusively on Amazon by Tupop",
+      "url": "https://www.cpsc.gov/Recalls/2025/Cozchique-Tebbis-and-Beeziac-Girls-Pajamas-Recalled-Due-to-Burn-Hazard-Violation-of-Federal-Flammability-Regulation-Sold-Exclusively-on-Amazon-by-Tupop",
+      "upc": []
+    },
+    {
+      "number": "25111",
+      "date": "2025-01-30",
+      "name": "Greater Goods Recalls Digital Kitchen Scales Due to Ingestion Hazard; Violations of Reese's Law Federal Safety Regulations for Consumer Products with Coin Batteries and Child Resistant Coin Battery Packaging",
+      "url": "https://www.cpsc.gov/Recalls/2025/Greater-Goods-Recalls-Digital-Kitchen-Scales-Due-to-Ingestion-Hazard-Violations-of-Reeses-Law-Federal-Safety-Regulations-for-Consumer-Products-with-Coin-Batteries-and-Child-Resistant-Coin-Battery-Packaging",
+      "upc": []
+    },
+    {
+      "number": "25109",
+      "date": "2025-01-30",
+      "name": "Johnson Health Tech North America Recalls Matrix-Brand Training Cycles Due to Fall Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2025/Johnson-Health-Tech-North-America-Recalls-Matrix-Brand-Training-Cycles-Due-to-Fall-Hazard",
+      "upc": []
+    },
+    {
+      "number": "25115",
+      "date": "2025-01-30",
+      "name": "Pearhead Recalls Infant Learning Toy Sets Due to Choking Hazard; Violation of Federal Regulations for Rattles",
+      "url": "https://www.cpsc.gov/Recalls/2025/Pearhead-Recalls-Infant-Learning-Toy-Sets-Due-to-Choking-Hazard-Violation-of-Federal-Regulations-for-Rattles",
+      "upc": [
+        "698904871507"
+      ]
+    },
+    {
+      "number": "25105",
+      "date": "2025-01-23",
+      "name": "ChrisDowa Roller Window Shades Recalled Due to Strangulation and Entanglement Hazards; Violation of Federal Regulations for Window Coverings; Sold Exclusively on Amazon.com by Shaoxingkeqiao Nenghaozhenfang",
+      "url": "https://www.cpsc.gov/Recalls/2025/ChrisDowa-Roller-Window-Shades-Recalled-Due-to-Strangulation-and-Entanglement-Hazards-Violation-of-Federal-Regulations-for-Window-Coverings-Sold-Exclusively-on-Amazon-com-by-Shaoxingkeqiao-Nenghaozhenfang",
+      "upc": []
+    },
+    {
+      "number": "25102",
+      "date": "2025-01-23",
+      "name": "Duluth Trading Company Recalls Children's Holiday Pajama Sets Due to Burn Hazard; Violation of Federal Flammability Regulations for Children's Sleepwear; Sold Exclusively by Duluth Trading Company",
+      "url": "https://www.cpsc.gov/Recalls/2025/Duluth-Trading-Company-Recalls-Childrens-Holiday-Pajama-Sets-Due-to-Burn-Hazard-Violation-of-Federal-Flammability-Regulations-for-Childrens-Sleepwear-Sold-Exclusively-by-Duluth-Trading-Company",
+      "upc": []
+    },
+    {
+      "number": "25104",
+      "date": "2025-01-23",
+      "name": "GiantMouse Recalls GM12 and GMP12 Folding Knives Due to Laceration Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2025/GiantMouse-Recalls-GM12-and-GMP12-Folding-Knives-Due-to-Laceration-Hazard",
+      "upc": []
+    },
+    {
+      "number": "25103",
+      "date": "2025-01-23",
+      "name": "NQDTPBOR Helmets Recalled Due to Risk of Head Injury; Violation of Federal Regulations for Bicycle Helmets; Sold Exclusively on Amazon.com by TPBOR",
+      "url": "https://www.cpsc.gov/Recalls/2025/NQDTPBOR-Helmets-Recalled-Due-to-Risk-of-Head-Injury-Violation-of-Federal-Regulations-for-Bicycle-Helmets-Sold-Exclusively-on-Amazon-com-by-TPBOR",
+      "upc": []
+    },
+    {
+      "number": "25106",
+      "date": "2025-01-23",
+      "name": "SHEIN Distribution Corporation Recalls Teckwe Hair Dryer Brushes Due to Electrocution or Shock Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2025/SHEIN-Distribution-Corporation-Recalls-Teckwe-Hair-Dryer-Brushes-Due-to-Electrocution-or-Shock-Hazard",
+      "upc": []
+    },
+    {
+      "number": "25094",
+      "date": "2025-01-16",
+      "name": "HallyBee Farmhouse Dressers Recalled Due Tip-Over and Entrapment Hazards; Violation of Federal Regulation for Clothing Storage Units; Sold Exclusively on Amazon.com by YKHallyBee",
+      "url": "https://www.cpsc.gov/Recalls/2025/HallyBee-Farmhouse-Dressers-Recalled-Due-Tip-Over-and-Entrapment-Hazards-Violation-of-Federal-Regulation-for-Clothing-Storage-Units-Sold-Exclusively-on-Amazon-com-by-YKHallyBee",
+      "upc": []
+    },
+    {
+      "number": "25096",
+      "date": "2025-01-16",
+      "name": "Ivy City Recalls Children's Pajamas Due to Burn Hazard; Violation of Federal Flammability Regulations; Sold Exclusively by Ivy City",
+      "url": "https://www.cpsc.gov/Recalls/2025/Ivy-City-Recalls-Childrens-Pajamas-Due-to-Burn-Hazard-Violation-of-Federal-Flammability-Regulations-Sold-Exclusively-by-Ivy-City",
+      "upc": []
+    },
+    {
+      "number": "25090",
+      "date": "2025-01-16",
+      "name": "Lexmark International Recalls Specialty Printers Due to Fire Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2025/Lexmark-International-Recalls-Specialty-Printers-Due-to-Fire-Hazard",
+      "upc": []
+    },
+    {
+      "number": "25091",
+      "date": "2025-01-16",
+      "name": "Northern Tool + Equipment Recalls Adjustable Swivel Shop Stools with Backrests Due to Fall Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2025/Northern-Tool-Equipment-Recalls-Adjustable-Swivel-Shop-Stools-with-Backrests-Due-to-Fall-Hazard",
+      "upc": []
+    },
+    {
+      "number": "25092",
+      "date": "2025-01-16",
+      "name": "Polaris Industries Recalls Model Year 2024-2025 Ranger XD 1500 and Crew XD 1500 Recreational Off-Road Vehicles (ROVs) Due to Injury and Crash Hazards",
+      "url": "https://www.cpsc.gov/Recalls/2025/Polaris-Industries-Recalls-Model-Year-2024-2025-Ranger-XD-1500-and-Crew-XD-1500-Recreational-Off-Road-Vehicle-ROVs-Due-to-Injury-and-Crash-Hazards",
+      "upc": []
+    },
+    {
+      "number": "25095",
+      "date": "2025-01-16",
+      "name": "Three61 Recalls Samurai Mini Smoke Alarms Due to Failure to Alert Consumers to a Fire; Sold Exclusively by HSN",
+      "url": "https://www.cpsc.gov/Recalls/2025/Three61-Recalls-Samurai-Mini-Smoke-Alarms-Due-to-Failure-to-Alert-Consumers-to-a-Fire-Sold-Exclusively-by-HSN",
+      "upc": []
+    },
+    {
+      "number": "25097",
+      "date": "2025-01-16",
+      "name": "Veyer Recalls WorkPro Office Chairs Due to Fall Hazard",
+      "url": "https://www.cpsc.gov/Recalls/2025/Veyer-Recalls-WorkPro-Office-Chairs-Due-to-Fall-Hazard",
+      "upc": []
+    },
+    {
+      "number": "25093",
+      "date": "2025-01-16",
+      "name": "Vornado Air Recalls VH2 Whole Room Heaters Due to Electric Shock and Fire Hazards; Sold Exclusively on Amazon.com",
+      "url": "https://www.cpsc.gov/Recalls/2025/Vornado-Air-Recalls-VH2-Whole-Room-Heaters-Due-to-Electric-Shock-and-Fire-Hazards-Sold-Exclusively-on-Amazon-com",
+      "upc": []
+    },
+    {
+      "number": "25088",
+      "date": "2025-01-08",
+      "name": "Multi-Purpose Children's Helmets Recalled Due to Risk of Head Injury; Violation of Federal Regulations for Bicycle Helmets; Sold Exclusively on Amazon.com; Imported by Wemfg",
+      "url": "https://www.cpsc.gov/Recalls/2025/Multi-Purpose-Childrens-Helmets-Recalled-Due-to-Risk-of-Head-Injury-Violation-of-Federal-Regulations-for-Bicycle-Helmets-Sold-Exclusively-on-Amazon-com-Imported-by-Wemfg",
+      "upc": []
+    },
+    {
+      "number": "25087",
+      "date": "2025-01-08",
+      "name": "SIG SAUER Recalls ROMEO5 Red Dot Firearm Sights Due to Ingestion Hazard; Violations of Reese's Law Federal Safety Regulations for Consumer Products with Button Cell Batteries and Child Resistant Button Cell Battery Packaging",
+      "url": "https://www.cpsc.gov/Recalls/2025/SIG-SAUER-Recalls-ROMEO5-Red-Dot-Firearm-Sights-Due-to-Ingestion-Hazard-Violations-of-Reeses-Law-Federal-Safety-Regulations-for-Consumer-Products-with-Button-Cell-Batteries-and-Child-Resistant-Button-Cell-Battery-Packaging",
+      "upc": []
+    },
+    {
+      "number": "25081",
+      "date": "2025-01-02",
+      "name": "Euqee Wintergreen Essential Oils Recalled Due to Risk of Poisoning; Violation of the Poison Prevention Packaging Act; Sold Exclusively on Amazon.com by DLWL-US",
+      "url": "https://www.cpsc.gov/Recalls/2025/Euqee-Wintergreen-Essential-Oils-Recalled-Due-to-Risk-of-Poisoning-Violation-of-the-Poison-Prevention-Packaging-Act-Sold-Exclusively-on-Amazon-com-by-DLWL-US",
+      "upc": []
+    },
+    {
+      "number": "25083",
+      "date": "2025-01-02",
+      "name": "Kawasaki Motors USA Recalls John Deere ZTrak Zero Turn Mowers with Kawasaki Engines Due to Fire and Burn Hazards",
+      "url": "https://www.cpsc.gov/Recalls/2025/Kawasaki-Motors-USA-Recalls-John-Deere-ZTrak-Zero-Turn-Mowers-with-Kawasaki-Engines-Due-to-Fire-and-Burn-Hazards",
+      "upc": []
+    },
+    {
+      "number": "25082",
+      "date": "2025-01-02",
+      "name": "Yaomiao Children's Jewelry Sets Recalled Due to Risk of Lead and Cadmium Poisoning; Violations of the Federal Lead Content Ban and Federal Hazardous Substances Act; Sold Exclusively on Amazon by LordRoads",
+      "url": "https://www.cpsc.gov/Recalls/2025/Yaomiao-Childrens-Jewelry-Sets-Recalled-Due-to-Risk-of-Lead-and-Cadmium-Poisoning-Violations-of-the-Federal-Lead-Content-Ban-and-Federal-Hazardous-Substances-Act-Sold-Exclusively-on-Amazon-by-LordRoads",
+      "upc": []
+    }
+  ]
+}

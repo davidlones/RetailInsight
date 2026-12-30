@@ -1,0 +1,2884 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Retail Insight",
+    "version": "2.0.1"
+  },
+  "paths": {
+    "/call/session_info": {
+      "post": {
+        "operationId": "session_info",
+        "description": "session info",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/ask": {
+      "post": {
+        "operationId": "ask",
+        "description": "Use only supplied messages. Prior turns and local calendar dates are optional.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assistance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_knowledge": {
+      "post": {
+        "operationId": "search_knowledge",
+        "description": "search knowledge",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_policy": {
+      "post": {
+        "operationId": "search_policy",
+        "description": "search policy",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_regulations": {
+      "post": {
+        "operationId": "search_regulations",
+        "description": "search regulations",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_labor_law": {
+      "post": {
+        "operationId": "search_labor_law",
+        "description": "search labor law",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_employer_guidance": {
+      "post": {
+        "operationId": "search_employer_guidance",
+        "description": "search employer guidance",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/preview_context": {
+      "post": {
+        "operationId": "preview_context",
+        "description": "preview context",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/compare_retrieval_results": {
+      "post": {
+        "operationId": "compare_retrieval_results",
+        "description": "compare retrieval results",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/lookup_plu": {
+      "post": {
+        "operationId": "lookup_plu",
+        "description": "lookup plu",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/lookup_contact": {
+      "post": {
+        "operationId": "lookup_contact",
+        "description": "lookup contact",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_recalls": {
+      "post": {
+        "operationId": "search_recalls",
+        "description": "search recalls",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_reddit": {
+      "post": {
+        "operationId": "search_reddit",
+        "description": "search reddit",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Community"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_inventory": {
+      "post": {
+        "operationId": "search_inventory",
+        "description": "search inventory",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_product": {
+      "post": {
+        "operationId": "search_product",
+        "description": "search product",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/lookup_upc": {
+      "post": {
+        "operationId": "lookup_upc",
+        "description": "lookup upc",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/lookup_sku": {
+      "post": {
+        "operationId": "lookup_sku",
+        "description": "lookup sku",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/get_schedule": {
+      "post": {
+        "operationId": "get_schedule",
+        "description": "get schedule",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/get_attendance": {
+      "post": {
+        "operationId": "get_attendance",
+        "description": "get attendance",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/get_pto_balance": {
+      "post": {
+        "operationId": "get_pto_balance",
+        "description": "get pto balance",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/get_ppto_balance": {
+      "post": {
+        "operationId": "get_ppto_balance",
+        "description": "get ppto balance",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/get_leave_status": {
+      "post": {
+        "operationId": "get_leave_status",
+        "description": "get leave status",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/get_case_status": {
+      "post": {
+        "operationId": "get_case_status",
+        "description": "get case status",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/draft_assistance_request": {
+      "post": {
+        "operationId": "draft_assistance_request",
+        "description": "draft assistance request",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assistance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/draft_accommodation_request": {
+      "post": {
+        "operationId": "draft_accommodation_request",
+        "description": "draft accommodation request",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assistance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/draft_safety_report": {
+      "post": {
+        "operationId": "draft_safety_report",
+        "description": "draft safety report",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assistance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/draft_appeal": {
+      "post": {
+        "operationId": "draft_appeal",
+        "description": "draft appeal",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Assistance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Draft"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/create_private_incident": {
+      "post": {
+        "operationId": "create_private_incident",
+        "description": "Client contract only. Never send incident fields to this endpoint.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientOnly"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/retrieve_private_timeline": {
+      "post": {
+        "operationId": "retrieve_private_timeline",
+        "description": "retrieve private timeline",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientOnly"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/export_private_records": {
+      "post": {
+        "operationId": "export_private_records",
+        "description": "export private records",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientOnly"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/sources": {
+      "post": {
+        "operationId": "sources",
+        "description": "sources",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/contexts": {
+      "post": {
+        "operationId": "contexts",
+        "description": "contexts",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/retrieve_document": {
+      "post": {
+        "operationId": "retrieve_document",
+        "description": "retrieve document",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/compare_policy_versions": {
+      "post": {
+        "operationId": "compare_policy_versions",
+        "description": "compare policy versions",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Key"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/save_context": {
+      "post": {
+        "operationId": "save_context",
+        "description": "save context",
+        "x-minimum-role": "administrator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Record"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/change_context": {
+      "post": {
+        "operationId": "change_context",
+        "description": "change context",
+        "x-minimum-role": "administrator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/extract_document": {
+      "post": {
+        "operationId": "extract_document",
+        "description": "extract document",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/submit_source_proposal": {
+      "post": {
+        "operationId": "submit_source_proposal",
+        "description": "submit source proposal",
+        "x-minimum-role": "contributor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Proposal"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/proposals": {
+      "post": {
+        "operationId": "proposals",
+        "description": "proposals",
+        "x-minimum-role": "contributor",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/review_proposal": {
+      "post": {
+        "operationId": "review_proposal",
+        "description": "review proposal",
+        "x-minimum-role": "reviewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/audit_history": {
+      "post": {
+        "operationId": "audit_history",
+        "description": "audit history",
+        "x-minimum-role": "reviewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/validate_source": {
+      "post": {
+        "operationId": "validate_source",
+        "description": "validate source",
+        "x-minimum-role": "reviewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Key"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/providers": {
+      "post": {
+        "operationId": "providers",
+        "description": "providers",
+        "x-minimum-role": "administrator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/save_provider": {
+      "post": {
+        "operationId": "save_provider",
+        "description": "save provider",
+        "x-minimum-role": "administrator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Provider"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/test_provider": {
+      "post": {
+        "operationId": "test_provider",
+        "description": "test provider",
+        "x-minimum-role": "administrator",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Key"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/health": {
+      "post": {
+        "operationId": "health",
+        "description": "health",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/configure_models": {
+      "post": {
+        "operationId": "configure_models",
+        "description": "configure models",
+        "x-minimum-role": "owner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Config"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/openapi": {
+      "post": {
+        "operationId": "openapi",
+        "description": "openapi",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_public_products": {
+      "post": {
+        "operationId": "search_public_products",
+        "description": "Public USDA product snapshot. Identifiers are separate from simulated store SKUs.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Lookup"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/private_workspace": {
+      "post": {
+        "operationId": "private_workspace",
+        "description": "Untrusted source packages, isolated per session for guests and per invitation for members.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Workspace"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/search_workspace": {
+      "post": {
+        "operationId": "search_workspace",
+        "description": "Rank only the isolated collection. No global embedding generation or external access.",
+        "x-minimum-role": "viewer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Items"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    },
+    "/call/access_links": {
+      "post": {
+        "operationId": "access_links",
+        "description": "access links",
+        "x-minimum-role": "owner",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Link"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Role denied"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Empty": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Empty",
+        "type": "object"
+      },
+      "Result": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "Result",
+        "type": "object"
+      },
+      "Record": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "default": "",
+            "pattern": "^[a-zA-Z0-9_-]{0,48}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 2400,
+            "minLength": 2,
+            "title": "Summary",
+            "type": "string"
+          },
+          "passages": {
+            "default": "",
+            "maxLength": 50000,
+            "title": "Passages",
+            "type": "string"
+          },
+          "url": {
+            "default": "",
+            "title": "Url",
+            "type": "string"
+          },
+          "publisher": {
+            "default": "Workspace",
+            "title": "Publisher",
+            "type": "string"
+          },
+          "version": {
+            "default": "1",
+            "maxLength": 80,
+            "title": "Version",
+            "type": "string"
+          },
+          "employer": {
+            "default": "*",
+            "title": "Employer",
+            "type": "string"
+          },
+          "jurisdiction": {
+            "default": "US",
+            "enum": [
+              "TX",
+              "US"
+            ],
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "authority": {
+            "default": "contribution",
+            "enum": [
+              "reference",
+              "employer",
+              "legislation",
+              "regulation",
+              "agency",
+              "community",
+              "developer",
+              "contribution"
+            ],
+            "title": "Authority",
+            "type": "string"
+          },
+          "keywords": {
+            "default": "",
+            "title": "Keywords",
+            "type": "string"
+          },
+          "semantic": {
+            "default": "",
+            "title": "Semantic",
+            "type": "string"
+          },
+          "exclusions": {
+            "default": "",
+            "title": "Exclusions",
+            "type": "string"
+          },
+          "priority": {
+            "default": 50,
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Priority",
+            "type": "integer"
+          },
+          "budget": {
+            "default": 160,
+            "maximum": 1024,
+            "minimum": 8,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "effective_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Effective From"
+          },
+          "effective_until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Effective Until"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expires"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "approval": {
+            "default": "draft",
+            "enum": [
+              "draft",
+              "approved",
+              "rejected"
+            ],
+            "title": "Approval",
+            "type": "string"
+          },
+          "reviewer": {
+            "default": "",
+            "title": "Reviewer",
+            "type": "string"
+          },
+          "verified": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Verified"
+          },
+          "historical": {
+            "default": false,
+            "title": "Historical",
+            "type": "boolean"
+          },
+          "revision": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "deleted": {
+            "default": false,
+            "title": "Deleted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "summary"
+        ],
+        "title": "Record",
+        "type": "object"
+      },
+      "Turn": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Day"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Turn",
+        "type": "object"
+      },
+      "Assistance": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "employer": {
+            "default": "Walmart",
+            "maxLength": 64,
+            "title": "Employer",
+            "type": "string"
+          },
+          "jurisdiction": {
+            "default": "US",
+            "enum": [
+              "US",
+              "TX"
+            ],
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "As Of"
+          },
+          "authority": {
+            "default": "",
+            "title": "Authority",
+            "type": "string"
+          },
+          "budget": {
+            "default": 1500,
+            "maximum": 4000,
+            "minimum": 240,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "large_text": {
+            "default": false,
+            "title": "Large Text",
+            "type": "boolean"
+          },
+          "model": {
+            "default": false,
+            "title": "Model",
+            "type": "boolean"
+          },
+          "overlay": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "prior": {
+            "items": {
+              "$ref": "#/components/schemas/Turn"
+            },
+            "maxItems": 12,
+            "title": "Prior",
+            "type": "array"
+          },
+          "local_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Local Date"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "Assistance",
+        "type": "object"
+      },
+      "ActionLink": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "title": "ActionLink",
+        "type": "object"
+      },
+      "NextStep": {
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Phone"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/ActionLink"
+            },
+            "title": "Links",
+            "type": "array"
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "links"
+        ],
+        "title": "NextStep",
+        "type": "object"
+      },
+      "Answer": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          },
+          "hits": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Hits",
+            "type": "array"
+          },
+          "direct": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Direct",
+            "type": "array"
+          },
+          "excluded": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Excluded",
+            "type": "object"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "tokens": {
+            "title": "Tokens",
+            "type": "integer"
+          },
+          "ms": {
+            "title": "Ms",
+            "type": "integer"
+          },
+          "semantic": {
+            "title": "Semantic",
+            "type": "boolean"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/NextStep"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "draft": {
+            "title": "Draft",
+            "type": "string"
+          },
+          "step": {
+            "title": "Step",
+            "type": "string"
+          },
+          "clarify": {
+            "title": "Clarify",
+            "type": "string"
+          },
+          "reported": {
+            "title": "Reported",
+            "type": "string"
+          },
+          "submitted": {
+            "const": false,
+            "title": "Submitted",
+            "type": "boolean"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array"
+          },
+          "limits": {
+            "title": "Limits",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hits",
+          "direct",
+          "excluded",
+          "evidence",
+          "tokens",
+          "ms",
+          "semantic",
+          "actions",
+          "draft",
+          "step",
+          "clarify",
+          "reported",
+          "submitted",
+          "topics",
+          "limits"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
+      "Question": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "employer": {
+            "default": "Walmart",
+            "maxLength": 64,
+            "title": "Employer",
+            "type": "string"
+          },
+          "jurisdiction": {
+            "default": "US",
+            "enum": [
+              "US",
+              "TX"
+            ],
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "As Of"
+          },
+          "authority": {
+            "default": "",
+            "title": "Authority",
+            "type": "string"
+          },
+          "budget": {
+            "default": 1500,
+            "maximum": 4000,
+            "minimum": 240,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "large_text": {
+            "default": false,
+            "title": "Large Text",
+            "type": "boolean"
+          },
+          "model": {
+            "default": false,
+            "title": "Model",
+            "type": "boolean"
+          },
+          "overlay": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "SearchResult": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          },
+          "hits": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Hits",
+            "type": "array"
+          },
+          "direct": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Direct",
+            "type": "array"
+          },
+          "excluded": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Excluded",
+            "type": "object"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "tokens": {
+            "title": "Tokens",
+            "type": "integer"
+          },
+          "ms": {
+            "title": "Ms",
+            "type": "integer"
+          },
+          "semantic": {
+            "title": "Semantic",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hits",
+          "direct",
+          "excluded",
+          "evidence",
+          "tokens",
+          "ms",
+          "semantic"
+        ],
+        "title": "SearchResult",
+        "type": "object"
+      },
+      "Lookup": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Query",
+            "type": "string"
+          },
+          "employer": {
+            "default": "Walmart",
+            "maxLength": 64,
+            "title": "Employer",
+            "type": "string"
+          },
+          "similar": {
+            "default": "",
+            "title": "Similar",
+            "type": "string"
+          }
+        },
+        "title": "Lookup",
+        "type": "object"
+      },
+      "Items": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "Items",
+        "type": "object"
+      },
+      "Community": {
+        "additionalProperties": false,
+        "properties": {
+          "subreddit": {
+            "default": "retail",
+            "pattern": "^[A-Za-z0-9_]{2,21}$",
+            "title": "Subreddit",
+            "type": "string"
+          },
+          "query": {
+            "maxLength": 140,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "End"
+          },
+          "sort": {
+            "default": "relevance",
+            "enum": [
+              "new",
+              "relevance",
+              "top"
+            ],
+            "title": "Sort",
+            "type": "string"
+          },
+          "live": {
+            "default": false,
+            "title": "Live",
+            "type": "boolean"
+          },
+          "consent": {
+            "default": false,
+            "title": "Consent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "Community",
+        "type": "object"
+      },
+      "Draft": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          },
+          "draft": {
+            "title": "Draft",
+            "type": "string"
+          }
+        },
+        "required": [
+          "draft"
+        ],
+        "title": "Draft",
+        "type": "object"
+      },
+      "ClientOnly": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "boundary": {
+            "default": "Web Crypto on device only",
+            "title": "Boundary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "title": "ClientOnly",
+        "type": "object"
+      },
+      "Revision": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          },
+          "revision": {
+            "default": 0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Revision",
+        "type": "object"
+      },
+      "Document": {
+        "additionalProperties": true,
+        "properties": {
+          "status": {
+            "default": "IMPLEMENTED",
+            "title": "Status",
+            "type": "string"
+          },
+          "record": {
+            "additionalProperties": true,
+            "title": "Record",
+            "type": "object"
+          }
+        },
+        "required": [
+          "record"
+        ],
+        "title": "Document",
+        "type": "object"
+      },
+      "Key": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Key",
+        "type": "object"
+      },
+      "Change": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          },
+          "revision": {
+            "default": 0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "action": {
+            "enum": [
+              "delete",
+              "disable",
+              "restore"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "current": {
+            "title": "Current",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "current"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
+      "Upload": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 180,
+            "title": "Name",
+            "type": "string"
+          },
+          "data": {
+            "maxLength": 2050000,
+            "title": "Data",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "data"
+        ],
+        "title": "Upload",
+        "type": "object"
+      },
+      "Proposal": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "default": "Document",
+            "maxLength": 90,
+            "title": "Kind",
+            "type": "string"
+          },
+          "record": {
+            "$ref": "#/components/schemas/Record"
+          }
+        },
+        "required": [
+          "record"
+        ],
+        "title": "Proposal",
+        "type": "object"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "reviewed",
+              "rejected",
+              "approved"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "comment": {
+            "maxLength": 800,
+            "minLength": 1,
+            "title": "Comment",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "comment"
+        ],
+        "title": "Review",
+        "type": "object"
+      },
+      "Provider": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "default": "",
+            "pattern": "^[a-zA-Z0-9_-]{0,64}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "employer": {
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Employer",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "adapter": {
+            "default": "synthetic",
+            "enum": [
+              "synthetic",
+              "pending"
+            ],
+            "title": "Adapter",
+            "type": "string"
+          },
+          "documentation": {
+            "default": "",
+            "title": "Documentation",
+            "type": "string"
+          },
+          "base_url": {
+            "default": "",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Capabilities",
+            "type": "array"
+          },
+          "authentication": {
+            "default": "none",
+            "enum": [
+              "none",
+              "OAuth2",
+              "mTLS",
+              "server token"
+            ],
+            "title": "Authentication",
+            "type": "string"
+          },
+          "credential_reference": {
+            "default": "",
+            "pattern": "^[A-Z_][A-Z_0-9]{1,63}$|^$",
+            "title": "Credential Reference",
+            "type": "string"
+          },
+          "mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 50,
+            "title": "Mapping",
+            "type": "object"
+          },
+          "classification": {
+            "default": "Synthetic",
+            "title": "Classification",
+            "type": "string"
+          },
+          "scopes": {
+            "default": "read",
+            "title": "Scopes",
+            "type": "string"
+          },
+          "timeout": {
+            "default": 5,
+            "maximum": 30,
+            "minimum": 1,
+            "title": "Timeout",
+            "type": "integer"
+          },
+          "rate": {
+            "default": 60,
+            "maximum": 300,
+            "minimum": 1,
+            "title": "Rate",
+            "type": "integer"
+          },
+          "enabled": {
+            "default": false,
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "employer",
+          "type"
+        ],
+        "title": "Provider",
+        "type": "object"
+      },
+      "Config": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "embedding": {
+            "title": "Embedding",
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "embedding"
+        ],
+        "title": "Config",
+        "type": "object"
+      },
+      "Workspace": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "list",
+            "enum": [
+              "list",
+              "save",
+              "remove"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "id": {
+            "default": "",
+            "maxLength": 64,
+            "title": "Id",
+            "type": "string"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "title": "Workspace",
+        "type": "object"
+      },
+      "Link": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "list",
+            "enum": [
+              "list",
+              "extend",
+              "expire",
+              "rotate",
+              "revoke",
+              "issue"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "id": {
+            "default": "demo",
+            "title": "Id",
+            "type": "string"
+          },
+          "days": {
+            "default": 7,
+            "maximum": 90,
+            "minimum": 1,
+            "title": "Days",
+            "type": "integer"
+          },
+          "role": {
+            "default": "viewer",
+            "enum": [
+              "viewer",
+              "private",
+              "contributor",
+              "reviewer",
+              "administrator"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "maxLength": 90,
+            "title": "Label",
+            "type": "string"
+          },
+          "revision": {
+            "default": 0,
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "title": "Link",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "tab": {
+        "type": "apiKey",
+        "name": "X-RI-Session",
+        "in": "header"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "name": "X-RI-CSRF",
+        "in": "header"
+      },
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "ri_<tab>"
+      }
+    }
+  },
+  "security": [
+    {
+      "tab": [],
+      "csrf": [],
+      "session": []
+    }
+  ]
+}

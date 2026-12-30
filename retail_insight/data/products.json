@@ -1,0 +1,434 @@
+{
+  "publisher": "USDA FoodData Central",
+  "license": "CC0",
+  "url": "https://api.nal.usda.gov/fdc/v1/foods/search",
+  "retrieved_at": "2026-12-30T18:03:52.148381+00:00",
+  "hashes": {
+    "cheddar cheese": "0b386fa61127fcaaf1915a6aa58f61c19d65a23e98663df22b30e6607e8cba86",
+    "whole wheat bread": "a82de356bb0050c6096433868d7dc3a61b4f3293201bc865a968f310f4bc7d60",
+    "apple juice": "6f9afd1eaf4f809db5453b32050798e33f2f32c07283b881e6f4867f37f9f934",
+    "rolled oats": "625d5dd3f21f0099799990ce9e260919cc710586b0a637a94015175fd83553d5"
+  },
+  "rows": [
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "094395000172",
+      "brand": "Grafton Village Cheese Co, LLC",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2057648/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "041497083411",
+      "brand": "Weis Markets, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2021456/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "041497083022",
+      "brand": "Weis Markets, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2021458/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "041497094981",
+      "brand": "Weis Markets, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2021597/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "075925299914",
+      "brand": "Milton G. Waldbaum Company",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2116771/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "075925300009",
+      "brand": "Milton G. Waldbaum Company",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2118224/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "828653282457",
+      "brand": "MDS Foods Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2095236/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "711565124031",
+      "brand": "Saputo Cheese USA Inc. ",
+      "date": "2021-07-29",
+      "url": "https://fdc.nal.usda.gov/food-details/1908296/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "04131858036",
+      "brand": "Schnuck Markets, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2101618/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "216221709121",
+      "brand": "BLACK DIAMOND",
+      "date": "2019-04-01",
+      "url": "https://fdc.nal.usda.gov/food-details/356742/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "094776145164",
+      "brand": "Lipari Foods Operating Company, LLC",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2057650/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "041497084432",
+      "brand": "Weis Markets, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2021606/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "041290110857",
+      "brand": "Piggly Wiggly Company",
+      "date": "2022-05-23",
+      "url": "https://fdc.nal.usda.gov/food-details/2288854/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "634660381317",
+      "brand": "The Deli Source, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2103127/nutrients"
+    },
+    {
+      "name": "CHEDDAR CHEESE",
+      "upc": "078354710708",
+      "brand": "Agri-Mark, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2014681/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "688267052286",
+      "brand": "Ahold USA, Inc. ",
+      "date": "2021-07-29",
+      "url": "https://fdc.nal.usda.gov/food-details/1886332/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "077633750282",
+      "brand": "Flowers Foods, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2078782/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "070022007158",
+      "brand": "Rhodes International Inc.",
+      "date": "2023-10-26",
+      "url": "https://fdc.nal.usda.gov/food-details/2656023/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "0034791258807",
+      "brand": "Chisi Corporation",
+      "date": "2023-06-29",
+      "url": "https://fdc.nal.usda.gov/food-details/2563761/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "030034096113",
+      "brand": "Giant Eagle, Inc.",
+      "date": "2022-05-23",
+      "url": "https://fdc.nal.usda.gov/food-details/2286812/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "037407023462",
+      "brand": "Chau's Food Products Inc.",
+      "date": "2022-05-23",
+      "url": "https://fdc.nal.usda.gov/food-details/2302617/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "688267199738",
+      "brand": "Ahold USA, Inc. ",
+      "date": "2021-07-29",
+      "url": "https://fdc.nal.usda.gov/food-details/1957492/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "045674514064",
+      "brand": "Supervalu, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2070779/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "025911000130",
+      "brand": "Innisfree Farm Inc",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2121542/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "5051379072469",
+      "brand": "FRESH & EASY",
+      "date": "2019-04-01",
+      "url": "https://fdc.nal.usda.gov/food-details/487797/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "02412601716",
+      "brand": "Lewis Bakeries Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2032099/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD",
+      "upc": "041497000692",
+      "brand": "Weis Markets, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2021299/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD, WHOLE WHEAT",
+      "upc": "031903049629",
+      "brand": "Bashas' Markets",
+      "date": "2023-03-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2497276/nutrients"
+    },
+    {
+      "name": "WHOLE WHEAT BREAD, WHOLE WHEAT",
+      "upc": "077890552223",
+      "brand": "Wegmans Food Markets, Inc. ",
+      "date": "2023-03-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2504381/nutrients"
+    },
+    {
+      "name": "100% WHOLE WHEAT BREAD, WHOLE WHEAT",
+      "upc": "024126015939",
+      "brand": "Lewis Bakeries Inc.",
+      "date": "2023-02-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2469343/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "725439940238",
+      "brand": "Delhaize America, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2103028/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "046567016214",
+      "brand": "Raley's",
+      "date": "2022-05-23",
+      "url": "https://fdc.nal.usda.gov/food-details/2316438/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "070038620518",
+      "brand": "Associated Wholesale Grocers, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2117460/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "842798100506",
+      "brand": "Defense Commissary Agency",
+      "date": "2021-07-29",
+      "url": "https://fdc.nal.usda.gov/food-details/1936968/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "041244001521",
+      "brand": "S. Martinelli & Co.",
+      "date": "2023-11-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2673236/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "883990541001",
+      "brand": "Good2Grow, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2084413/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "028700148105",
+      "brand": "Tree Top Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2104785/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "856543002953",
+      "brand": "FRESHBEV LLC ",
+      "date": "2021-07-29",
+      "url": "https://fdc.nal.usda.gov/food-details/1919077/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "053600103640",
+      "brand": "Johanna Foods, Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2045620/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "016300160566",
+      "brand": "Citrus World Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2073084/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "074807248934",
+      "brand": "White Rose Food Corp.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2038999/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "075355111800",
+      "brand": "Old Orchard Brands LLC.",
+      "date": "2023-10-26",
+      "url": "https://fdc.nal.usda.gov/food-details/2657351/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "046567013978",
+      "brand": "Raley's",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2113113/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "085692119940",
+      "brand": "Mrs. Gooch's Natural Foods Markets",
+      "date": "2023-05-25",
+      "url": "https://fdc.nal.usda.gov/food-details/2544123/nutrients"
+    },
+    {
+      "name": "APPLE JUICE",
+      "upc": "041735093998",
+      "brand": "Price Chopper Supermarkets",
+      "date": "2022-12-22",
+      "url": "https://fdc.nal.usda.gov/food-details/2428774/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "042400046509",
+      "brand": "Post Consumer Brands, LLC",
+      "date": "2023-11-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2672932/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "850024069091",
+      "brand": "Food Group International",
+      "date": "2022-12-22",
+      "url": "https://fdc.nal.usda.gov/food-details/2422977/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "797565006478",
+      "brand": "Western Mixers Produce and Nuts Inc.",
+      "date": "2022-05-23",
+      "url": "https://fdc.nal.usda.gov/food-details/2281790/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "094331121015",
+      "brand": "Grupo Industrial Vida, S.A. De C.V.",
+      "date": "2023-11-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2677390/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "850024069114",
+      "brand": "Food Group International",
+      "date": "2023-03-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2510329/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "8906112660120",
+      "brand": "TRUE ELEMENTS",
+      "date": "2020-02-27",
+      "url": "https://fdc.nal.usda.gov/food-details/776872/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "4099100078381",
+      "brand": "MILLVILLE",
+      "date": "2020-11-13",
+      "url": "https://fdc.nal.usda.gov/food-details/1136417/nutrients"
+    },
+    {
+      "name": "ROLLED OATS",
+      "upc": "078716111907",
+      "brand": "Blue Chip Group Inc.",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2096494/nutrients"
+    },
+    {
+      "name": "ROLLED OATS, ROLLED OATS",
+      "upc": "042400046516",
+      "brand": "Post Consumer Brands, LLC",
+      "date": "2023-11-16",
+      "url": "https://fdc.nal.usda.gov/food-details/2672931/nutrients"
+    },
+    {
+      "name": "WHEAT & OAT ROLLS, WHEAT & OAT",
+      "upc": "072220101386",
+      "brand": "United States Bakery",
+      "date": "2022-12-22",
+      "url": "https://fdc.nal.usda.gov/food-details/2416715/nutrients"
+    },
+    {
+      "name": "INSTANT ROLLED OATS",
+      "upc": "039978031600",
+      "brand": "Bob's Red Mill Natural Foods, Inc.",
+      "date": "2022-12-22",
+      "url": "https://fdc.nal.usda.gov/food-details/2431497/nutrients"
+    },
+    {
+      "name": "IRISH ROLLED OATS",
+      "upc": "0704174000407",
+      "brand": "GS1 Ireland",
+      "date": "2023-07-13",
+      "url": "https://fdc.nal.usda.gov/food-details/2602512/nutrients"
+    },
+    {
+      "name": "LARGE ROLLED OATS",
+      "upc": "064777851821",
+      "brand": "Jo-Lee Food Products, Inc.",
+      "date": "2022-12-22",
+      "url": "https://fdc.nal.usda.gov/food-details/2416481/nutrients"
+    },
+    {
+      "name": "ORGANIC ROLLED OATS",
+      "upc": "073866106414",
+      "brand": "Kings Super Markets Inc",
+      "date": "2021-10-28",
+      "url": "https://fdc.nal.usda.gov/food-details/2056856/nutrients"
+    },
+    {
+      "name": "ORGANIC ROLLED OATS",
+      "upc": "858043003195",
+      "brand": "Maine Grains ",
+      "date": "2022-05-23",
+      "url": "https://fdc.nal.usda.gov/food-details/2278021/nutrients"
+    }
+  ]
+}

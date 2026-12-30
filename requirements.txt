@@ -1,0 +1,6 @@
+pydantic==2.12.5
+beautifulsoup4==4.15.0
+requests==2.32.5
+defusedxml==0.7.1
+urllib3==2.6.3
+cryptography==46.0.5
