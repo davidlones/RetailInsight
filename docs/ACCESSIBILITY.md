@@ -22,3 +22,5 @@ After automated review left color contrast open, we checked the declared sRGB co
 ## Research review
 
 The version 2.1.0 browser checks exercised the Research controls at 390 pixels in Chromium and WebKit, link previews, follow-up, result download, draft return and layout bounds. Labels identify evidence type without relying on color. Test keyboard navigation, large text, focus after result updates, VoiceOver and TalkBack with the intended users before making a conformance claim. The earlier automated sample did not cover every new view.
+
+In 2.1.1, the community search uses a native disclosure, a labeled provider and destination, a separate editable public query, a send button and a live status region. Editing the local query clears the review. Provider health, timing, publication dates and coverage are text. Links wrap on narrow screens. Verify keyboard, VoiceOver and TalkBack behavior on physical devices before claiming accessibility conformance.

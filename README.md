@@ -1,17 +1,19 @@
 # Retail Insight
 
-**A retail worker’s assistant** · [Release 2.1.0](https://github.com/davidlones/RetailInsight/releases/tag/v2.1.0)
+**A retail worker’s assistant** · [Release 2.1.1](https://github.com/davidlones/RetailInsight/releases/tag/v2.1.1)
 
 Retail Insight helps an associate describe a problem, find the relevant references and prepare an editable request. It can also find a produce code, search a simulated store, compare policy versions and keep an encrypted journal on the device.
 
 **Retail Insight is independent of Walmart and all other employers.** No employer sponsors, endorses, administers or operates this project. Names identify the organizations discussed in public sources. The app has no access to employer records. It does not decide eligibility, grant leave, resolve discipline or submit a request.
+
+[Research](docs/RESEARCH.md) can search public Reddit discussion references through an independent index. Review the public words and community before sending. See the [seven-topic measurements](docs/COMMUNITY.md) for response times, dated links and coverage limits.
 
 ## Start locally
 
 The reference environment is Linux with CPython 3.10, SQLite 3.35 or newer with FTS5, and a current browser. No account, model download or API key is needed. From a terminal on the computer where you want to use the app, run
 
 ```bash
-git clone --branch v2.1.0 https://github.com/davidlones/RetailInsight.git
+git clone --branch v2.1.1 https://github.com/davidlones/RetailInsight.git
 cd RetailInsight
 python3.10 -m venv .venv
 . .venv/bin/activate

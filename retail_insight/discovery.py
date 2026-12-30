@@ -120,7 +120,9 @@ class Research(s.Input):
     until: dt.date | None = None
     public_terms: str = Field(default="", max_length=150)
     consent: bool = False
-    provider: Literal["wikipedia", "commons", "hn", "hn-links", "register", "fda"] = "wikipedia"
+    provider: Literal["wikipedia", "commons", "hn", "hn-links", "register", "fda", "pullpush"] = (
+        "wikipedia"
+    )
     public_site: str = Field(default="", max_length=100)
     import_title: str = Field(default="", max_length=160)
     import_url: str = Field(default="", max_length=900)
@@ -194,10 +196,21 @@ def run(q):
                 "reddit.com/r/walmart",
                 "reddit.com/r/retail",
                 "reddit.com/r/walmartemployees",
+                "reddit.com/r/target",
+                "reddit.com/r/lowes",
+                "reddit.com/r/homedepot",
             ),
             "Choose a public community from the list.",
         )
         if q.access == "external":
+            if q.provider == "pullpush":
+                s.check(
+                    bool(sites) and sites[0].startswith("reddit.com/r/"), "Review one community."
+                )
+                s.check(
+                    not q.perspectives or "workers" in q.perspectives,
+                    "Enable worker reports first.",
+                )
             if q.provider == "hn-links":
                 s.check(bool(sites), "Select a public domain for the URL index")
             opts.update(providers=[q.provider], preview=public, consent=True, public_sites=sites)

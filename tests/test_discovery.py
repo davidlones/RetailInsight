@@ -81,3 +81,32 @@ class DiscoveryTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 d.run(d.Research(query="wages", **args))
+
+    def test_reviewed_discussion_request(self):
+        args = dict(
+            query="Case 12345 at basil@example.org about leave",
+            prior="private draft",
+            access="external",
+            public_terms="leave",
+            provider="pullpush",
+            public_site="reddit.com/r/target",
+            consent=True,
+        )
+        with patch("sol_search.providers.fetch", side_effect=TimeoutError()) as send:
+            for override in [
+                dict(consent=False),
+                dict(public_site=""),
+                dict(public_site="reddit.com"),
+                dict(public_site="reddit.com/r/unauthorized"),
+                dict(public_terms="leave 12345"),
+                dict(perspectives=["law"]),
+            ]:
+                with self.assertRaises(ValueError):
+                    d.run(d.Research(**(args | override)))
+            self.assertFalse(send.called)
+            r = d.run(d.Research(**args))
+            self.assertTrue(r["items"])
+            self.assertEqual(r["providers"][0]["status"], "Connection unavailable")
+            self.assertEqual(
+                send.call_args.args, ("pullpush", "leave", ["reddit.com/r/target"], "en", "")
+            )

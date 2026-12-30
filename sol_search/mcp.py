@@ -1,6 +1,7 @@
 """Local MCP stdio bridge. Path supplied only by the operator at process start."""
 
-import json, sys
+import json
+import sys
 from .connector import invoke, openapi
 from . import VERSION
 

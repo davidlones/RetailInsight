@@ -1,6 +1,8 @@
 """Operator-provided exports only. Never open mailbox credentials or pickled indexes."""
 
-import json, datetime as dt, email.policy
+import json
+import datetime as dt
+import email.policy
 from email.parser import BytesParser
 from .feeds import strip_markup, MAX
 from .core import digest

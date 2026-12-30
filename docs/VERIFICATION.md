@@ -1,5 +1,12 @@
 # Release verification
 
+## Version 2.1.1 on 2026-12-30
+
+- 27 offline unit and service tests, a separate owner and viewer process check, and 24 browser checkpoints passed. The hosted application preserved the existing viewer session across the upgrade. Both mobile Chromium and WebKit reopened invitations and exercised context, editable drafts, direct contact links, evidence disclosure, Research and logout. These are browser emulations. Manual device and assistive technology testing remains separate.
+- The 66 original guided test questions still found the intended source within the first five. The separate generic Research ranker found 50 of 66 on the 74-record reproducible base corpus, with MRR@5 of 0.6230 and nDCG@5 of 0.6569.
+- A read-only run on a 114-record deployment index with local Nomic embeddings, 40 additional CPSC feed entries and the same labels found 56 of 66, with MRR@5 of 0.6621, nDCG@5 of 0.7093, median time of 168.31 ms and 95th percentile of 347.91 ms. The two configurations have different corpora. The difference does not isolate the effect of the embedding model. Ten labels were missed in this run, including a retaliation item and an employer contact.
+- The [separate hosted index run](COMMUNITY.md) reports all seven live community searches, earlier timeouts and a cached repeat. No workplace request, email, payment or employer transaction was submitted.
+
 ## Version 2.1.0 on 2026-12-30
 
 - The standalone release passed 26 unit and service tests, the owner/viewer process test and 24 browser checkpoints. Chromium and WebKit exercised mobile invitations, same-tab recovery, Research and preservation of edited drafts. The full workflow also covered journal encryption, import failure, historical lookup, proposal rollback and synthetic providers.

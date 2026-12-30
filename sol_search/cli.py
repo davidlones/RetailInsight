@@ -1,6 +1,10 @@
 """Command-line owner interface."""
 
-import argparse, json, os, sys, re
+import argparse
+import json
+import os
+import sys
+import re
 from pathlib import Path
 from .core import Engine
 from .connector import service, openapi

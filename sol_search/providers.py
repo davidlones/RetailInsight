@@ -1,14 +1,21 @@
 """Explicit public providers. Transport failures are isolated and results remain ephemeral."""
 
-import concurrent.futures, html, json, re, time, threading
-from urllib.parse import urlencode, quote
+import concurrent.futures
+import html
+import json
+import re
+import time
+import threading
+from urllib.parse import urlencode, quote, urlsplit
 from .network import request, loopback, Unavailable
 from .core import Engine, normalize, digest, compare
+from .pullpush import reviewed_subreddit, submissions
 from .query import domain, public_preview, parse_query, matches
 
 PROVIDERS = {
     "wikipedia": "Wikipedia pages",
     "commons": "Wikimedia Commons media",
+    "pullpush": "PullPush public Reddit submissions",
     "hn": "Hacker News stories",
     "hn-links": "Hacker News outbound URLs",
     "register": "US Federal Register",
@@ -35,7 +42,10 @@ def plain(s):
 
 def fetch(name, q, sites=(), lang="en", searxng=""):
     def get(url, **p):
-        return json.loads(request(url + "?" + urlencode(p))[2])
+        status, _, body = request(url + "?" + urlencode(p))
+        if status != 200:
+            raise Unavailable("HTTP " + str(status))
+        return json.loads(body)
 
     if name in ("wikipedia", "commons"):
         if not re.fullmatch("[a-z]{2,3}", lang):
@@ -55,6 +65,17 @@ def fetch(name, q, sites=(), lang="en", searxng=""):
                 kind="media" if name == "commons" else "reference",
                 language=lang,
             )
+    elif name == "pullpush":
+        sub = reviewed_subreddit(q, sites)
+        payload = get(
+            "https://api.pullpush.io/reddit/search/submission/",
+            subreddit=sub,
+            q=q,
+            size=12,
+            sort="desc",
+            sort_type="created_utc",
+        )
+        yield from submissions(payload, sub, q)
     elif name in ("hn", "hn-links"):
         p = dict(tags="story", hitsPerPage=20, query=q)
         if name == "hn-links":
@@ -122,27 +143,57 @@ _lock = threading.Lock()
 _pool = concurrent.futures.ThreadPoolExecutor(max_workers=3)
 
 
+# Only provider documents reach this cache. Queries and temporary user imports never do.
+_vectors = {}
+
+
+def _embed_public(tmp):
+    model = tmp.embedder.version
+    now = time.monotonic()
+    hashes = [r[0] for r in tmp.db.execute("select distinct hash from chunks")]
+    with _lock:
+        for key in list(_vectors):
+            if _vectors[key][0] <= now:
+                del _vectors[key]
+        reusable = [(h, model, _vectors[model, h][1]) for h in hashes if (model, h) in _vectors]
+    with tmp.db:
+        tmp.db.executemany("insert or ignore into vectors values(?,?,?)", reusable)
+    tmp.embed(batch=12)
+    rows = tmp.db.execute("select hash,body from vectors where model=?", (model,)).fetchall()
+    with _lock:
+        for h, body in rows:
+            # Repeated reads cannot extend retention.
+            _vectors.setdefault((model, h), (now + 300, body))
+        while len(_vectors) > 256:
+            del _vectors[next(iter(_vectors))]
+
+
 def federate(query, providers, *, sites=(), lang="en", searxng="", consent=False, ttl=300):
     if (
-        not consent
+        consent is not True
+        or not isinstance(query, str)
         or not query.strip()
         or len(query) > 160
         or len(sites) > 8
-        or len(providers) > 7
+        or len(providers) > len(PROVIDERS)
         or not set(providers) <= set(PROVIDERS)
     ):
         raise ValueError("Review your public query and providers first")
     sites = [domain(d) for d in sites]
+    if "pullpush" in providers:
+        # Fail before dispatching even a sibling provider with an unsafe preview.
+        reviewed_subreddit(query, sites)
 
     def attempt(name):
         start = time.perf_counter()
         key = digest(json.dumps([name, query, sites, lang, searxng]))
         with _lock:
             for k in list(_cache):
-                if _cache[k][0] < time.monotonic():
+                if _cache[k][0] <= time.monotonic():
                     del _cache[k]
             if ttl and key in _cache:
-                return _cache[key][1], dict(provider=name, status="cached", ms=0)
+                cached = [dict(r, availability="cached") for r in _cache[key][1]]
+                return cached, dict(provider=name, status="cached", ms=0)
         rows = []
         try:
             for r in fetch(name, query, sites, lang, searxng):
@@ -157,7 +208,8 @@ def federate(query, providers, *, sites=(), lang="en", searxng="", consent=False
                 if len(_cache) >= 64:
                     _cache.pop(next(iter(_cache)))
                 if ttl:
-                    _cache[key] = (time.monotonic() + min(ttl, 600), rows)
+                    expiry = min(ttl, 300 if name == "pullpush" else 600)
+                    _cache[key] = (time.monotonic() + expiry, rows)
             status = "live" if rows else "empty"
         except Unavailable as e:
             status = str(e)
@@ -165,7 +217,7 @@ def federate(query, providers, *, sites=(), lang="en", searxng="", consent=False
             status = "Invalid response or settings"
         except Exception:
             status = "Connection unavailable"
-        return rows, dict(
+        return [dict(r, availability="live") for r in rows], dict(
             provider=name, status=status, ms=round((time.perf_counter() - start) * 1000)
         )
 
@@ -187,14 +239,19 @@ def research(
     searxng="",
     public_sites=None,
     supplement=(),
+    embed_fresh=True,
     **options,
 ):
-    raw, sites, terms, _ = parse_query(
+    raw, sites, _, _ = parse_query(
         (options.get("prior", "") + " " + query).strip(), options.get("domains", ())
     )
-    result = engine.search(query, **options)
-    result.update(preview=public_preview(raw), providers=[], domains=sites)
+    limit = max(1, min(options.get("limit", 10), 50))
     docs = list(supplement)
+    # Retain enough local candidates for deduplication and source diversity.
+    pool_options = {**options, "limit": 50} if providers or docs else options
+    result = engine.search(query, **pool_options)
+    result.update(preview=public_preview(raw), providers=[], domains=sites)
+    found = []
     if providers:
         approved_sites = (
             public_sites
@@ -209,19 +266,71 @@ def research(
             searxng=searxng,
             consent=consent,
         )
-        docs += found
-    if docs:
-        with Engine() as tmp:
-            tmp.index(docs)
-            more = tmp.search(query, **options)
-        union = sorted(more["items"] + result["items"], key=lambda r: -r["rank_score"])
-        seen = set()
-        items = []
-        for r in union:
-            k = (r["url"] or r["id"], r["revision"])
-            if k not in seen:
-                items.append(r)
-                seen.add(k)
-        result["items"] = items[: options.get("limit", 10)]
+    if docs or found:
+        # A configured local model may add missing vectors only in this short-lived index.
+        dense = (
+            engine.embedder if embed_fresh and found and options.get("mode") != "keyword" else None
+        )
+        availability = {(r["id"], r["source"]): r["availability"] for r in found}
+        with Engine(embedder=dense) as tmp:
+            tmp.index(found)
+            if dense:
+                try:
+                    _embed_public(tmp)
+                except Exception:
+                    tmp.embedder = None
+                    result["diagnostics"]["warning"] = "Fresh results use local concept vectors."
+            if docs:
+                fresh = {_identity(r) for r in found}
+                tmp.index(r for r in docs if _identity(r) not in fresh)
+            more = tmp.search(query, **pool_options)
+        for item in more["items"]:
+            item["availability"] = availability.get((item["id"], item["source"]), "local")
+        result["items"] = more["items"] + result["items"]
+    if providers or docs:
+        result["items"] = _merge(result["items"], limit)
         result["comparisons"] = compare(result["items"])
     return result
+
+
+def _identity(item):
+    url = item.get("url") or ""
+    parsed = urlsplit(url)
+    host = parsed.hostname or ""
+    path = parsed.path.lower()
+    post = None
+    if host == "reddit.com" or host.endswith(".reddit.com"):
+        post = re.match(r"/(?:r/[a-z0-9_]+/)?comments/([a-z0-9]+)(?:/|$)", path)
+    elif host in ("redd.it", "www.redd.it"):
+        post = re.fullmatch(r"/([a-z0-9]+)/?", path)
+    if post:
+        return ("reddit-post", post[1])
+    return (url or item.get("id"), item.get("revision", ""))
+
+
+def _merge(rows, limit):
+    # Keep the best ranking position, with fresh provenance for duplicate links.
+    priority = {"local": 0, "cached": 1, "live": 2}
+    unique = {}
+    for row in sorted(rows, key=lambda r: -r["rank_score"]):
+        key = _identity(row)
+        if (
+            key not in unique
+            or priority[row["availability"]] > priority[unique[key]["availability"]]
+        ):
+            unique[key] = row
+    ranked = list(unique.values())
+    if len(ranked) <= limit or limit < 3:
+        return ranked[:limit]
+    # Leave room for primary sources and a community result in a mixed search.
+    keep = set()
+    for group in ("law", "employer", "workers"):
+        for index, item in enumerate(ranked):
+            if item["perspective"] == group:
+                keep.add(index)
+                break
+    for index in range(len(ranked)):
+        if len(keep) >= limit:
+            break
+        keep.add(index)
+    return [ranked[i] for i in sorted(keep)]

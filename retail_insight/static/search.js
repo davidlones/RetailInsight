@@ -2,12 +2,21 @@
 async function searchWorkspace(topic = '') {
   const target = $('lab');
   const views = {
-    law: 'Law & regulators',
+    law: 'Government & law',
     employer: 'Employer publications',
-    workers: 'Worker reports',
-    other: 'Other sources',
+    workers: 'Worker reports & indexed posts',
+    other: 'Independent reporting & other sources',
   };
+  const communities = [
+    'reddit.com/r/walmart',
+    'reddit.com/r/walmartemployees',
+    'reddit.com/r/retail',
+    'reddit.com/r/target',
+    'reddit.com/r/lowes',
+    'reddit.com/r/homedepot',
+  ];
   const options = {
+    pullpush: 'Reddit index (PullPush)',
     wikipedia: 'Wikipedia',
     commons: 'Wikimedia Commons',
     register: 'Federal Register',
@@ -15,40 +24,51 @@ async function searchWorkspace(topic = '') {
     hn: 'Hacker News',
     'hn-links': 'Hacker News URL index',
   };
-  const descriptor = (x) =>
-    x.source === 'hn-links' || x.source === 'hn' ? 'Hacker News index · submission date' : x.source;
-  const item = (x) =>
-    '<article class="finding">' +
-    '<h4>' +
-    link(x.url, x.title) +
-    '</h4>' +
-    tag(x.kind) +
-    ' ' +
-    tag(x.coverage) +
-    (x.text ? '<p>' + esc(x.text) + '</p>' : '') +
-    small(
-      [descriptor(x), x.publisher, x.published?.slice(0, 10) || 'Date unknown']
-        .filter(Boolean)
-        .join(' · '),
-    ) +
-    detail(
-      'Source details',
+  const availability = { live: 'Live lookup', cached: 'Cached', local: 'Local' };
+  const item = (x) => {
+    const discussion = x.source === 'pullpush' || x.source === 'indexed discussion';
+    const hn = x.source === 'hn-links' || x.source === 'hn';
+    const source = hn ? 'Hacker News index' : options[x.source] || x.source;
+    const coverage = x.coverage === 'link' ? 'title & link' : x.coverage;
+    const age = x.freshness_days;
+    const published = x.published
+      ? (hn ? 'Submitted ' : 'Published ') + x.published.slice(0, 10)
+      : 'Publication date unknown';
+    const retrieved = x.retrieved?.replace('T', ' ').replace(/(Z|\+00:00)$/, ' UTC');
+    return (
+      '<article class="finding">' +
+      '<h4>' +
+      link(x.url, x.title) +
+      '</h4>' +
+      '<div class="finding-labels">' +
+      tag(availability[x.availability] || 'Availability unknown') +
+      tag(x.kind) +
+      tag(discussion ? 'Indexed ' + coverage : x.coverage) +
+      '</div>' +
+      (x.text ? '<p>' + esc(x.text) + '</p>' : '') +
+      small([source, x.publisher].filter(Boolean).join(' · ')) +
       small(
-        'Retrieved ' +
-          x.retrieved.slice(0, 10) +
-          ' · ' +
-          (x.jurisdiction || 'Jurisdiction unknown') +
-          ' · ' +
-          (x.revision || 'No revision supplied'),
+        published +
+          (Number.isFinite(age) ? ' · ' + age + (age === 1 ? ' day old' : ' days old') : ''),
       ) +
-        small('Corroboration unverified. Factual confidence unassessed.') +
-        (x.thread ? link(x.thread, 'Index discussion') : ''),
-    ) +
-    '</article>';
+      small(retrieved ? 'Retrieved ' + retrieved : 'Retrieval time unknown') +
+      detail(
+        'Source details',
+        small(
+          (x.jurisdiction || 'Jurisdiction unknown') + ' · ' + (x.revision || 'No revision supplied'),
+        ) +
+          small('Corroboration unverified. Factual confidence unassessed.') +
+          (x.thread ? link(x.thread, 'Index discussion') : ''),
+      ) +
+      '</article>'
+    );
+  };
   target.innerHTML =
     box(
       '<div class="cap">Evidence search</div><h2>Look at the same issue from different sides</h2>' +
-        small('Start on this server. Journal entries and private workspaces stay separate.') +
+        small(
+          'Start locally, then choose whether to search indexed Reddit posts. Journal entries and private workspaces stay separate.',
+        ) +
         '<form id="evidenceForm">' +
         field(
           'researchQuery',
@@ -97,11 +117,94 @@ async function searchWorkspace(topic = '') {
         '</div></form>' +
         '<div id="followState"></div><div id="outside"></div>',
     ) +
-    '<div id="searchProgress" role="status"></div><div id="findings"></div>' +
+    '<div id="searchProgress" role="status" tabindex="-1"></div><div id="findings"></div>' +
     detail('Search service & provider status', '<div id="sourceState">Checking this index…</div>');
+  const progress = $('searchProgress');
   let previous = '',
     last,
     sequence = 0;
+  const review = (preview) => {
+    $('outside').innerHTML = detail(
+      'Search outside this server · Reddit discussion index & more',
+      '<div class="fields">' +
+        '<label>Provider<select id="destination">' +
+        Object.entries(options)
+          .map(([k, v]) => '<option value="' + esc(k) + '">' + esc(v) + '</option>')
+          .join('') +
+        '</select></label>' +
+        '<label><span id="siteLabel">Reddit community</span><select id="sendSite">' +
+        '<optgroup label="Reddit communities">' +
+        communities
+          .map(
+            (site) =>
+              '<option value="' + esc(site) + '">' + esc(site.replace('reddit.com/', '')) + '</option>',
+          )
+          .join('') +
+        '</optgroup><optgroup label="Other sites for links">' +
+        '<option value="">All sites</option><option value="reddit.com">reddit.com</option>' +
+        '</optgroup></select></label></div>' +
+        field(
+          'previewTerms',
+          'Public topic words · edit before sending',
+          preview,
+          'text',
+          'maxlength="150" autocomplete="off" spellcheck="false" aria-describedby="sendPrivacy"',
+        ) +
+        '<p id="sendPrivacy" class="sub">Keep personal details out. Your question, history, imports, dates and filters stay on this server.</p>' +
+        '<div class="note"><strong id="sendReview"></strong><p id="providerHelp" class="sub"></p></div>' +
+        '<div class="row">' +
+        '<button type="button" id="outsideSend" class="main" aria-describedby="sendReview providerHelp">Send reviewed search</button>' +
+        btn('outsideLinks', 'Prepare browser links') +
+        '</div>' +
+        small(
+          'Browser links use the words and site above. They contact a search engine only when you open a link.',
+        ),
+    );
+    const update = () => {
+      const provider = val('destination');
+      const site = val('sendSite');
+      const terms = val('previewTerms');
+      const reddit = provider === 'pullpush';
+      const urlIndex = provider === 'hn-links';
+      $('siteLabel').textContent = reddit
+        ? 'Reddit community'
+        : urlIndex
+          ? 'Site for URL index'
+          : 'Site for browser links';
+      $('providerHelp').textContent = reddit
+        ? 'Only these words and the community go to PullPush. Its independent index can lag behind Reddit. It does not use the live Reddit API.'
+        : urlIndex
+          ? 'Only the site goes to the Hacker News URL index. It covers links submitted to Hacker News.'
+          : 'Only these public words go to the provider.';
+      const summary = $('sendReview');
+      if (!terms) summary.textContent = 'Enter public topic words to continue.';
+      else if (reddit && !communities.includes(site))
+        summary.textContent = 'Choose a community for PullPush or prepare browser links.';
+      else if (urlIndex && !site) summary.textContent = 'Choose a site for the URL index.';
+      else {
+        const words = urlIndex ? '' : '“' + terms + '”';
+        summary.textContent = [options[provider], words, reddit || urlIndex ? site : '']
+          .filter(Boolean)
+          .join(' · ');
+      }
+    };
+    let linkSite = '';
+    $('destination').onchange = () => {
+      $('sendSite').value =
+        val('destination') === 'pullpush' && !communities.includes(linkSite)
+          ? communities[0]
+          : linkSite;
+      update();
+    };
+    $('sendSite').onchange = () => {
+      linkSite = val('sendSite');
+      update();
+    };
+    $('previewTerms').oninput = update;
+    update();
+    on('outsideLinks', () => show('interactive'));
+    on('outsideSend', () => show('external'));
+  };
   const show = async (access = 'local') => {
     const q = val('researchQuery');
     if (!q) return;
@@ -129,16 +232,42 @@ async function searchWorkspace(topic = '') {
       const terms = val('previewTerms'),
         provider = val('destination'),
         site = val('sendSite');
-      if (!terms) throw Error('Enter public topic words first.');
-      Object.assign(payload, { public_terms: terms, provider, public_site: site, consent: true });
-    }
+      if (!terms) {
+        $('previewTerms').focus();
+        throw Error('Enter public topic words first.');
+      }
+      if (access === "external" && provider === "pullpush" && !active.includes("workers")) {
+        $("pickworkers").focus();
+        throw Error("Select worker reports before searching community discussions.");
+      }
+      if (access === 'external' && provider === 'pullpush' && !communities.includes(site)) {
+        $('sendSite').focus();
+        throw Error('Choose a Reddit community for PullPush.');
+      }
+      if (access === 'external' && provider === 'hn-links' && !site) {
+        $('sendSite').focus();
+        throw Error('Choose a site for the URL index.');
+      }
+      Object.assign(payload, {
+        public_terms: terms,
+        provider,
+        public_site:
+          access === 'interactive' || ['pullpush', 'hn-links'].includes(provider) ? site : '',
+        consent: true,
+      });
+    } else $('outside').replaceChildren();
     const mark = ++sequence;
-    $('searchProgress').textContent = 'Looking for evidence…';
+    progress.textContent = 'Looking for evidence…';
     try {
-      let r = await call('semantic_search', payload);
-      if (!target.isConnected || !$('findings') || mark !== sequence) return;
+      const r = await call('semantic_search', payload);
+      if (!progress.isConnected || mark !== sequence) return;
       last = r;
-      const groups = active.map((k) => {
+      const communitySearch = access === 'external' && payload.provider === 'pullpush';
+      const order =
+        communitySearch && active.includes('workers')
+          ? ['workers', ...active.filter((k) => k !== 'workers')]
+          : active;
+      const groups = order.map((k) => {
         let hits = r.items.filter((x) => x.perspective === k);
         return box(
           '<h3>' +
@@ -148,7 +277,7 @@ async function searchWorkspace(topic = '') {
             '</h3>' +
             (k === 'workers'
               ? note(
-                  'Anecdotes and indexed links. Check the original discussion. No employment finding.',
+                  'Indexed worker posts are anecdotal. Open the original discussion to check context. Live lookup refers to the index. Reddit’s live API is not used.',
                 )
               : k === 'employer'
                 ? small('Public references may differ from current internal policy.')
@@ -164,13 +293,22 @@ async function searchWorkspace(topic = '') {
         (r.providers.length
           ? box(
               '<h3>Provider response</h3>' +
+                (communitySearch ? small(payload.public_site) : '') +
                 r.providers
                   .map((h) =>
                     small(
-                      options[h.provider] + ' · ' + h.status + ' · ' + h.received + ' received',
+                      [
+                        options[h.provider] || h.provider,
+                        h.status,
+                        h.ms + ' ms',
+                        h.received + ' received',
+                      ].join(' · '),
                     ),
                   )
-                  .join(''),
+                  .join('') +
+                (communitySearch && !active.includes('workers')
+                  ? small('Worker reports are hidden by your local perspective filters.')
+                  : ''),
             )
           : '') +
         (r.links
@@ -229,46 +367,19 @@ async function searchWorkspace(topic = '') {
             })),
           }),
         );
-      $('searchProgress').textContent =
+      const providerStatus = r.providers
+        .map((h) => (options[h.provider] || h.provider) + ' · ' + h.status + '. ')
+        .join('');
+      progress.textContent =
+        providerStatus +
         r.items.length +
-        ' matches. ' +
+        (r.items.length === 1 ? ' match. ' : ' matches. ') +
         (r.diagnostics.warning || '') +
         (r.items.length
           ? ''
           : ' Try fewer filters. An empty recall search cannot establish safety.');
-      if (access === 'local') {
-        $('outside').innerHTML = detail(
-          'Search outside this server',
-          small(
-            'Review the public terms. Only those terms go to the selected provider. Your question, earlier searches and imports stay here. The URL index sends only the selected domain. It covers links submitted to Hacker News.',
-          ) +
-            field(
-              'previewTerms',
-              'Public topic words',
-              r.preview,
-              'text',
-              'maxlength="150" autocomplete="off"',
-            ) +
-            '<label>Provider<select id="destination">' +
-            Object.entries(options)
-              .map(([k, v]) => '<option value="' + k + '">' + v + '</option>')
-              .join('') +
-            '</select></label>' +
-            select('sendSite', 'Site for browser links or the URL index', [
-              '',
-              'reddit.com/r/walmart',
-              'reddit.com/r/walmartemployees',
-              'reddit.com/r/retail',
-              'reddit.com',
-            ]) +
-            '<div class="row">' +
-            btn('outsideLinks', 'Prepare browser links') +
-            btn('outsideSend', 'Send reviewed search', 'main') +
-            '</div>',
-        );
-        on('outsideLinks', () => show('interactive'));
-        on('outsideSend', () => show('external'));
-      }
+      if (access === 'local') review(r.preview);
+      else if (document.activeElement === document.body) progress.focus();
       const follow = async (t) => {
         if (!t) return;
         previous = (previous + ' ' + q).trim().slice(-180);
@@ -314,8 +425,8 @@ async function searchWorkspace(topic = '') {
         ),
       );
     } catch (e) {
-      if ($('searchProgress'))
-        $('searchProgress').textContent = e.message || 'Search failed. Try again locally.';
+      if (!progress.isConnected || mark !== sequence) return;
+      progress.textContent = e.message || 'Search failed. Try again locally.';
       throw e;
     }
   };
@@ -328,6 +439,8 @@ async function searchWorkspace(topic = '') {
   on(
     'researchQuery',
     () => {
+      sequence++;
+      progress.textContent = '';
       $('outside').replaceChildren();
     },
     'input',
@@ -342,7 +455,7 @@ async function searchWorkspace(topic = '') {
           small('On demand only. Last request status appears with results.') +
           small(Object.values(options).join(' · ')) +
           small(
-            'Direct Reddit requires approved credentials. SearXNG is configured separately by the operator.',
+            'PullPush searches an independent index of Reddit discussions. SearXNG is configured separately by the operator.',
           ) +
           pretty(x.index.models);
     })

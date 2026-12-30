@@ -1,3 +1,9 @@
+# Retail Insight 2.1.1
+
+- Added opt-in, live discovery of indexed Reddit discussions through SOL Semantic Search 1.1.0. Preserved local search, historical citations, isolated imports and explicit public query review.
+- Added mobile community selection, coverage, age, direct links and provider diagnostics. Dynamic results remain separate from government and employer publications.
+- Added offline privacy and degradation tests and a [live coverage report](docs/COMMUNITY.md). Licensing remains pending owner review.
+
 # Retail Insight 2.1.0
 
 - Added [Research](docs/RESEARCH.md) with embedded Semantic Search 1.0.0, source perspectives, dated discussion citations and contextual follow-ups.

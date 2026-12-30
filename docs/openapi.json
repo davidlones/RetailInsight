@@ -3,7 +3,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Retail Insight",
-    "version": "2.1.0"
+    "version": "2.1.1"
   },
   "paths": {
     "/call/session_info": {
@@ -2977,7 +2977,8 @@
               "hn",
               "hn-links",
               "register",
-              "fda"
+              "fda",
+              "pullpush"
             ],
             "title": "Provider",
             "type": "string"

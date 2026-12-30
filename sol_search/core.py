@@ -1,7 +1,12 @@
 """SQLite corpus. Only explicit indexing writes documents. Search never stores prompts."""
 
 from __future__ import annotations
-import datetime as dt, hashlib, json, re, sqlite3, time
+import datetime as dt
+import hashlib
+import json
+import re
+import sqlite3
+import time
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qsl
 from .query import SYN, cosine, day, expand, matches, parse_query, related, tokens, vector, words
@@ -397,6 +402,7 @@ class Engine:
             lex = lexical.get(rid, 0)
             obj = dict(
                 r,
+                availability="local",
                 text=body[:800],
                 chunk=pos,
                 bm25=round(lex, 6),
@@ -501,6 +507,23 @@ class Engine:
         )
 
 
+def negative(r):
+    return bool(
+        set(tokens(r["text"] + " " + r["title"]))
+        & {
+            "denied",
+            "not",
+            "never",
+            "refused",
+            "prohibited",
+            "blocked",
+            "rejected",
+            "unable",
+            "failed",
+        }
+    )
+
+
 def compare(items):
     notes = []
     for i, a in enumerate(items):
@@ -512,20 +535,6 @@ def compare(items):
                 and a["topic"] == b["topic"]
                 or len(set(a["matched"]) & set(b["matched"])) >= 2
             ):
-                negative = lambda r: bool(
-                    set(tokens(r["text"] + " " + r["title"]))
-                    & {
-                        "denied",
-                        "not",
-                        "never",
-                        "refused",
-                        "prohibited",
-                        "blocked",
-                        "rejected",
-                        "unable",
-                        "failed",
-                    }
-                )
                 if negative(a) != negative(b):
                     reason = "Possible disagreement. Check scope, dates and negative wording."
                 elif (

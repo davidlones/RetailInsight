@@ -709,8 +709,24 @@ textarea::placeholder {
 .finding h4 {
   margin: 0.3rem 0 0.55rem;
 }
+.finding-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.finding-labels .tag {
+  border-radius: 0.65rem;
+}
+.finding-labels .tag:first-child {
+  background: var(--brand);
+  color: var(--card);
+}
 .finding p {
   font-size: 0.94rem;
+}
+.finding .sub {
+  margin: 0.25rem 0;
+  font-size: 0.875rem;
 }
 #findings .compare {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -722,4 +738,20 @@ textarea::placeholder {
 #followState,
 #searchProgress {
   margin-top: 0.8rem;
+}
+#outside details {
+  border-color: var(--brand);
+}
+#outside summary {
+  padding-block: 0.8rem;
+}
+#outside .row > button {
+  flex: 1 1 13rem;
+}
+#sendReview {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#providerHelp {
+  margin-bottom: 0;
 }

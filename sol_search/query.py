@@ -1,7 +1,9 @@
 """Bounded, non-evaluating boolean parser and explicit public query projection."""
 
 from __future__ import annotations
-import re, math, datetime as dt
+import re
+import math
+import datetime as dt
 from collections import Counter
 from urllib.parse import urlsplit
 
@@ -37,6 +39,7 @@ STOP = set(
     "i a the my to this for about is was do did what can how that and an of in there if why on are when with from where am need it any help me more as be or who at we us by have has he she them they you now please vs then do".split()
 )
 PUBLIC = set(SYN) | set(
+    "management care caregiver caregiving accommodations parental parents "
     "walmart intermittent reasonable family medical texas door open union rights compensation hours regulations manager assistance request scheduling shift schedule documentation protected retail federal childcare us california complaints complaint harassment discrimination report leave denied refusal delay timing benefits paid unpaid time off safety labor department discrimination whistleblower employment law workplace laws accommodation records machine changes changed reporting assistance filing discrimination disciplines withheld union organizing breaks breaks training hotline equipment hazardous lockout emergency pay denied regulations appeal coaching deadline public handbook personal accessible communication state fire forms testing enforcement guidance written unpaid workers produce code bananas food apples apple milk eggs salmonella outbreak childcare cameras camera body lithium battery interview interviews safety clothing lawsuit record".split()
 )
 
@@ -51,8 +54,9 @@ def tokens(s):
 
 def public_preview(text):
     # Default deny. Never echo free text, URLs, numbers, identifiers or names from a prompt.
-    stripped = re.sub(r"\S*[@#:/=\d]\S*", " ", text)
-    return " ".join(dict.fromkeys(t for t in tokens(stripped) if t in PUBLIC))[:150].strip()
+    stripped = re.sub(r"\S*(?:[@#:/=_\d]|\w\.\w)\S*", " ", text)
+    preview = " ".join(dict.fromkeys(t for t in tokens(stripped) if t in PUBLIC))
+    return preview if len(preview) <= 150 else preview[:151].rsplit(" ", 1)[0]
 
 
 def domain(s):

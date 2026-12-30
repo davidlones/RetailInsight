@@ -35,12 +35,14 @@ All invitations on the same origin and browser profile share the encrypted journ
 
 Local models are disabled until configured. Network access for source comparison is limited to directly reviewed registry URLs with public destinations, validated TLS, no redirects and bounded reads. The app treats documents as untrusted data, renders text with escaping and keeps uploaded material separate from approved knowledge. PDF and image conversion require a constrained subprocess. Never relax the sandbox to make a document open.
 
-Enterprise operations use synthetic data. Live community lookup requires the operator’s approved OAuth configuration, a separate search and explicit user consent. The search terms then go to Reddit. No workplace question or journal entry is automatically forwarded. Leave live community configuration unset for local review. This repository includes no tracking scripts or third-party analytics.
+Enterprise operations use synthetic data. Direct Reddit API lookup requires the operator’s approved OAuth configuration, a separate search and explicit user consent. The search terms then go to Reddit. No workplace question or journal entry is automatically forwarded. Leave the Reddit API configuration unset for local review. This repository includes no tracking scripts or third-party analytics.
 
 ## Reviewing and reporting issues
 
 Inspect network activity with fictional questions only. During journal entry, no record contents should leave the browser. Check that revoked sessions fail on their next protected request. Check that public and unauthenticated requests cannot retrieve the shell. Report suspected security or privacy issues privately to the maintainer. Exclude live links, recordings, personal details and tokens from public issue reports.
 
-## Research boundary in 2.1.0
+## Research boundary in 2.1.1
 
 [Research](RESEARCH.md) offers local retrieval, interactive browser links and optional public providers. Search terms, history supplied as context and temporary imports are visible to the application host. The journal stays in the browser. For external search, review the allowlisted topic preview, selected domain and provider before confirming. The provider receives those public terms and network metadata. Public results may be cached in process for five minutes. The separate direct Reddit integration still requires operator authorization. Never put personal information in an approved search or share private exports. Downloaded JSON and Markdown are plaintext. Local model execution occurs on the application host.
+
+The separate PullPush option searches an independent index via the server. Only confirmed topic words and one selected community go to that provider. The browser does not fetch Reddit posts, images or trackers. Opening an original link contacts its destination. The external provider can see the public request, server address and time. Public results may still contain personal information. The host reuses public result rows and model-specific passage vectors in memory for up to five minutes. Expired entries are pruned on subsequent access. The transient index is discarded after search. No journal entries or private drafts are added. Use local search alone when handling sensitive circumstances.

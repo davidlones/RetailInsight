@@ -1,6 +1,7 @@
 """Read-only operations for local connectors. No web search or index mutations."""
 
-import json, hmac
+import json
+import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from .core import Engine

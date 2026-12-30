@@ -1,11 +1,19 @@
 """HTTPS retrieval for approved endpoints. No redirects, proxy inheritance or authentication."""
 
-import ipaddress, json, re, socket, ssl, time, threading, urllib3
+import ipaddress
+import json
+import re
+import socket
+import ssl
+import time
+import threading
+import urllib3
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
 from .core import clean_url
 from .query import matches
 
-UA = "SOLSemanticSearch/1.0 (https://github.com/davidlones/SOL-SemanticSearch)"
+UA = "SOLSemanticSearch/1.1 (https://github.com/davidlones/SOL-SemanticSearch)"
 MAX = 1800000
 
 
@@ -29,6 +37,10 @@ def request(url, conditional=None):
         raise ValueError("Public host required")
     if any(matches(url, d) for d in ("reddit.com", "redd.it", "redditmedia.com")):
         raise ValueError("Use an authorized provider or manual import")
+    pullpush = u.hostname == "api.pullpush.io"
+    with _lock:
+        if _next.get(u.hostname, 0) > time.monotonic():
+            raise Unavailable("Cooling down")
     addresses = {v[4][0] for v in socket.getaddrinfo(u.hostname, 443, type=socket.SOCK_STREAM)}
     if not addresses or any(
         not ipaddress.ip_address(a).is_global or ipaddress.ip_address(a).is_multicast
@@ -38,7 +50,7 @@ def request(url, conditional=None):
     with _lock:
         if _next.get(u.hostname, 0) > time.monotonic():
             raise Unavailable("Cooling down")
-        _next[u.hostname] = time.monotonic() + 1.2
+        _next[u.hostname] = time.monotonic() + (10 if pullpush else 1.2)
     headers = {"User-Agent": UA, "Host": u.hostname, "Accept-Encoding": "identity"}
     for k, v in (conditional or {}).items():
         if k in ("If-None-Match", "If-Modified-Since") and v:
@@ -49,7 +61,9 @@ def request(url, conditional=None):
         server_hostname=u.hostname,
         assert_hostname=u.hostname,
         cert_reqs=ssl.CERT_REQUIRED,
-        timeout=urllib3.Timeout(connect=3, read=6),
+        timeout=urllib3.Timeout(
+            connect=3, read=45 if pullpush and u.path == "/reddit/search/submission/" else 6
+        ),
     )
     try:
         r = conn.urlopen(
@@ -64,8 +78,17 @@ def request(url, conditional=None):
             return 304, dict(r.headers), b""
         if r.status in (429, 503):
             delay = r.headers.get("Retry-After", "")
+            try:
+                seconds = (
+                    int(delay)
+                    if delay.isdigit()
+                    else parsedate_to_datetime(delay).timestamp() - time.time()
+                )
+                deadline = time.monotonic() + max(0, seconds)
+            except (ValueError, TypeError, OverflowError, OSError):
+                deadline = time.monotonic() + 3600
             with _lock:
-                _next[u.hostname] = time.monotonic() + (int(delay) if delay.isdigit() else 3600)
+                _next[u.hostname] = max(_next[u.hostname], deadline)
         if r.status != 200:
             raise Unavailable("HTTP " + str(r.status))
         if r.headers.get("Content-Encoding", "identity") != "identity":
@@ -74,6 +97,8 @@ def request(url, conditional=None):
         if len(data) > MAX:
             raise ValueError("Source too large")
         return r.status, {k.lower(): v for k, v in r.headers.items()}, data
+    except urllib3.exceptions.TimeoutError as exc:
+        raise Unavailable("Provider timed out") from exc
     finally:
         conn.close()
 
